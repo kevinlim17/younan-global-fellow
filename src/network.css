@@ -7,6 +7,7 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;font-family:inherit}
 .yn-pin i{position:relative;display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fcf5af;border:2.5px solid #020024;color:#020024;font-style:normal;font-size:12px;font-weight:800;line-height:1;transition:transform .15s ease}
 .yn-pin i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #020024;opacity:0;animation:yn-ring 2.6s ease-out infinite}
+.yn-globe.is-open .yn-pin:not(.is-sel) i::after{animation:none}
 .yn-pin.is-alt i{background:#e3eefa;border-style:dashed}
 .yn-pin:hover i,.yn-pin:focus-visible i,.yn-pin.is-hover i{transform:scale(1.2)}
 .yn-pin.is-sel i{background:#4f5b69;color:#faf9f6;border-style:solid;box-shadow:0 0 0 3px #faf9f6,0 0 0 5.5px #020024}
