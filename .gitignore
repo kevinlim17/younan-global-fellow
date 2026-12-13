@@ -3,3 +3,4 @@ dist/
 dist-test-base/
 .astro/
 .DS_Store
+.claude
