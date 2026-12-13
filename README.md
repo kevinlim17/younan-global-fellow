@@ -1,4 +1,4 @@
-# Younan Global Fellows — Our network
+# Global Collaboratives with Younan — Our network
 
 The "Our network" globe page: youth-led organizations working for democracy across Asia, on a turnable globe.
 Astro + React, ported from the design board "Our network — globe page" (claude.ai Design artifact "Younan Global Fellows network").
