@@ -1,0 +1,60 @@
+---
+// "Our network — globe page", ported from the design board (Main.dc.html).
+import '../fonts.css';
+import '../soople/soople.css';
+import '../network.css';
+import { Mark, Button } from '../soople/index.jsx';
+import Network from '../components/Network.jsx';
+import logo from '../assets/younan-logo.png';
+---
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Younan Global Fellows — Our network</title>
+<meta name="description" content="Youth-led organizations working for democracy and political participation across Asia.">
+</head>
+<body>
+<div style="min-height: 100vh; background: #faf9f6; color: #020024; font-family: 'NanumSquare Neo', NanumSquareNeo, 'Apple SD Gothic Neo', system-ui, sans-serif;">
+<header style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px 32px;">
+<a href={import.meta.env.BASE_URL} style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #020024;">
+<Mark size={44} decorative />
+<img src={logo.src} alt="YOUNAN Movement" style="display: block; height: 48px; width: auto;">
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;">
+<div class="yn-nav" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; line-height: 20px; font-weight: 700;">
+<a href="#">About</a>
+<a href={import.meta.env.BASE_URL} aria-current="page">Our network</a>
+<a href="#">Program</a>
+<a href="#">Get involved</a>
+</div>
+<Button variant="primary" href="#">Fellowship program</Button>
+</nav>
+</header>
+<Network client:load />
+<footer style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #02002433; font-size: 14px; line-height: 22px;">
+<p style="margin: 0; color: #5c5b6b;"><b style="color: #020024;">Younan Global Fellows</b> · Our network</p>
+<details class="yn-oss">
+<summary class="so-btn">Open source &amp; data</summary>
+<div class="yn-oss-pop">
+<p style="margin: 0 0 4px; font-size: 16px; line-height: 24px; font-weight: 800;">Open source &amp; data used on this page</p>
+<p style="margin: 0 0 12px; color: #5c5b6b;">Thanks to the people who make these freely available.</p>
+<table class="t" style="font-size: 14px; line-height: 22px;">
+<thead>
+<tr><th scope="col" style="width: 30%;">Project</th><th scope="col" style="width: 44%;">Used for</th><th scope="col" style="width: 26%;">License</th></tr>
+</thead>
+<tbody>
+<tr><th scope="row"><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a></th><td>Country borders and land on the globe (1:50m)</td><td>Public domain</td></tr>
+<tr><th scope="row"><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas 2</a></th><td>TopoJSON copy of Natural Earth that the globe data was built from</td><td>ISC</td></tr>
+<tr><th scope="row"><a href="https://hangeul.naver.com/font" target="_blank" rel="noopener">NanumSquare Neo</a></th><td>Typeface (Naver)</td><td>SIL Open Font License 1.1</td></tr>
+<tr><th scope="row"><a href="https://react.dev" target="_blank" rel="noopener">React</a></th><td>Runs the globe and the Soople System components (header button, chips, tags)</td><td>MIT</td></tr>
+<tr><th scope="row"><a href="https://astro.build" target="_blank" rel="noopener">Astro</a></th><td>Builds the site</td><td>MIT</td></tr>
+</tbody>
+</table>
+</div>
+</details>
+</footer>
+</div>
+</body>
+</html>

@@ -1,0 +1,2155 @@
+[
+  {
+    "id": 1,
+    "slug": "younan-movement",
+    "scope": "national",
+    "country": {
+      "code": "KR",
+      "ko": "한국",
+      "en": "South Korea"
+    },
+    "base": null,
+    "name": {
+      "primary": "YOUNAN Movement",
+      "secondary": "유난무브먼트",
+      "secondaryLang": "ko"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Sohee Yang",
+            "secondary": "양소희"
+          },
+          "role": "Founder",
+          "roleLocal": "설립자"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.younanmovement.org",
+      "instagram": "https://www.instagram.com/younan.movement/",
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "official@younanmovement.org",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "비영리",
+    "themes": [
+      "청년 시민교육",
+      "디지털 시대 시민참여",
+      "청년 정치/사회참여",
+      "일상의 민주주의",
+      "글로벌 연대"
+    ],
+    "activities": null,
+    "review": []
+  },
+  {
+    "id": 2,
+    "slug": "japan-youth-council",
+    "scope": "national",
+    "country": {
+      "code": "JP",
+      "ko": "일본",
+      "en": "Japan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Japan Youth Council",
+      "secondary": "日本若者協議会",
+      "secondaryLang": "ja"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Yuki Murohashi",
+            "secondary": "室橋祐貴"
+          },
+          "role": "Representative Director",
+          "roleLocal": "代表理事"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://youthconference.jp",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": "사이트에 문의처 미공개 (회원가입 링크만 있음)",
+    "type": "一般社団法人",
+    "themes": [
+      "피선거권 연령·공탁금 인하",
+      "학교 민주주의",
+      "청년정책"
+    ],
+    "activities": "39세 이하로 구성. '일본판 유스 팔러먼트 2026'(2026.6) 정당 대표 대상 정책제언. 2026.10 문부과학성 중앙교육심의회 발표",
+    "review": []
+  },
+  {
+    "id": 3,
+    "slug": "no-youth-no-japan",
+    "scope": "national",
+    "country": {
+      "code": "JP",
+      "ko": "일본",
+      "en": "Japan"
+    },
+    "base": null,
+    "name": {
+      "primary": "NO YOUTH NO JAPAN",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Momoko Nojo",
+            "secondary": "能條桃子"
+          },
+          "role": "Representative Director",
+          "roleLocal": "代表理事"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://noyouthnojapan.org",
+      "instagram": "https://www.instagram.com/noyouth_nojapan/",
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "noyouth.nojapan@gmail.com",
+        "label": null,
+        "note": "2019 기준"
+      }
+    ],
+    "contactNote": null,
+    "type": "一般社団法人, SNS 기반 정치정보 발신",
+    "themes": [
+      "U30 투표·입후보 촉진"
+    ],
+    "activities": "2019 참원선 직전 출범. 2026.7 日本若者協議会와 'YOUTH RUN PROJECT: U40 입후보 세미나' 공동 주최",
+    "review": []
+  },
+  {
+    "id": 4,
+    "slug": "fiftys-project",
+    "scope": "national",
+    "country": {
+      "code": "JP",
+      "ko": "일본",
+      "en": "Japan"
+    },
+    "base": null,
+    "name": {
+      "primary": "FIFTYS PROJECT",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Momoko Nojo",
+            "secondary": "能條桃子"
+          },
+          "role": "Representative",
+          "roleLocal": "代表"
+        },
+        {
+          "name": {
+            "primary": "Kazuko Fukuda",
+            "secondary": "福田和子"
+          },
+          "role": "Deputy Representative",
+          "roleLocal": "副代表"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": "https://www.instagram.com/fiftys_project/",
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "dm",
+        "value": "https://www.instagram.com/fiftys_project/",
+        "label": "Instagram DM",
+        "note": null
+      }
+    ],
+    "contactNote": "공개 메일 미확인",
+    "type": "운영: 一般社団法人NewScene",
+    "themes": [
+      "청년 여성 정치대표성"
+    ],
+    "activities": "2022.8 시작. 20~30대 여성(트랜스 여성 포함)·논바이너리 지방의원 후보 지원. 2023 통일지방선거 29명 지원, 24명 당선",
+    "review": []
+  },
+  {
+    "id": 5,
+    "slug": "polipoli",
+    "scope": "national",
+    "country": {
+      "code": "JP",
+      "ko": "일본",
+      "en": "Japan"
+    },
+    "base": null,
+    "name": {
+      "primary": "PoliPoli",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Kazuma Ito",
+            "secondary": "伊藤和真"
+          },
+          "role": "CEO",
+          "roleLocal": "代表取締役CEO"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.polipoli.work",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "form",
+        "value": "https://docs.google.com/forms/d/e/1FAIpQLSe2X-k1x7AlUjwaCb30LK1qow4xyNgyO7jy-CslybJ9tM6TMQ/viewform",
+        "label": "공식 문의 폼",
+        "note": null
+      }
+    ],
+    "contactNote": "메일·전화 미공개",
+    "type": "주식회사 (2018.2 설립, 정책공창 플랫폼)",
+    "themes": [
+      "시빅테크",
+      "정책 공동창출"
+    ],
+    "activities": "정책공창 플랫폼 'PoliPoli', 행정 의견수렴 사이트 'PoliPoli Gov', 정책 미디어 '政治ドットコム' 운영. 2026.2 고교생 정책 아이디어를 플랫폼에 공개, 2026.5 기후시와 AI 활용 시민의견 분석 실증, 2026.7 정당과 청년 참여 지구규모 과제 공부모임 운영 협력",
+    "review": []
+  },
+  {
+    "id": 6,
+    "slug": "taiwan-alliance-for-advancement-of-youth-rights-and-welfare",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Taiwan Alliance for Advancement of Youth Rights and Welfare",
+      "secondary": "台灣少年權益與福利促進聯盟",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [
+      "台少盟"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Chang Yu-chia",
+            "secondary": "張祐嘉"
+          },
+          "role": "Secretary-General",
+          "roleLocal": "秘書長"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.youthrights.org.tw",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "service@youthrights.org.tw",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "02-2369-5195",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "사단법인",
+    "themes": [
+      "18세 공민권",
+      "아동·청소년 권익"
+    ],
+    "activities": "2005년부터 투표연령 하향 공동 추진. 2022 개헌 복결 53% 동의 확보, 청년기본법에 '18세 공민권 보장' 명시 추진. 2026 청년단체 연대 기자회견 참여",
+    "review": [
+      "번역명 — 공식 영문명 확인 필요"
+    ]
+  },
+  {
+    "id": 7,
+    "slug": "taiwan-youth-democracy-association",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Taiwan Youth Democracy Association",
+      "secondary": "台灣青年民主協會",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [
+      "青民協"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Yang Tzu-ying",
+            "secondary": "楊姿潁"
+          },
+          "role": "Chairperson",
+          "roleLocal": "理事長"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "사단법인 (2018 설립)",
+    "themes": [
+      "18세 공민권",
+      "대학 학생권"
+    ],
+    "activities": "선거파면법 개정을 통한 18세 공민권 추진, 대학법 개정 촉구. 2026.4·7·10 입법원 기자회견",
+    "review": [
+      "번역명 — 공식 영문명 확인 필요"
+    ]
+  },
+  {
+    "id": 8,
+    "slug": "taiwan-youth-thought-association",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Taiwan Youth Thought Association",
+      "secondary": "台灣青年思潮協會",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [
+      "青年思潮"
+    ],
+    "representatives": {
+      "status": "partial",
+      "people": [
+        {
+          "name": {
+            "primary": "Wang Chi-an",
+            "secondary": "王齊安"
+          },
+          "role": "Secretary-General",
+          "roleLocal": "秘書長"
+        }
+      ],
+      "note": "이사장(理事長) 미확인"
+    },
+    "links": {
+      "website": null,
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "사단법인",
+    "themes": [
+      "청년 입법 의제",
+      "대표성"
+    ],
+    "activities": "2026.10 12개 청년단체와 '10+1 청년 우선법안' 제안. 2026.12 18세 공민권 즉시 시행 성명. 2026.11 학생회 성별 보장할당 제안",
+    "review": [
+      "번역명 — 공식 영문명 확인 필요"
+    ]
+  },
+  {
+    "id": 9,
+    "slug": "taiwan-student-union",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Taiwan Student Union",
+      "secondary": "台灣學生聯合會",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [
+      "台學聯"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Chen Yu-jen",
+            "secondary": "陳昱仁"
+          },
+          "role": "Chairperson",
+          "roleLocal": "理事長"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "대학 학생회 연합 사단법인",
+    "themes": [
+      "학생 자치",
+      "학내 민주주의"
+    ],
+    "activities": "대학법 '6대 학권개혁'(교무회의 학생 비율 1/5 등) 제안. 2026.4 가오슝시 청년국과 남부 학생회 간부 약 40명 교육",
+    "review": [
+      "번역명 — 공식 영문명 확인 필요"
+    ]
+  },
+  {
+    "id": 10,
+    "slug": "edyouth",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "EdYouth",
+      "secondary": "台灣一滴優教育協會",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Tsai Chi-yeh",
+            "secondary": "蔡其曄"
+          },
+          "role": "Chairperson",
+          "roleLocal": "理事長"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://edyouth.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "사단법인",
+    "themes": [
+      "18세 공민권",
+      "교육 의제"
+    ],
+    "activities": "18세 공민권 청년단체 연대 참여, 국민교육법 관련 제언. 2026.4·10 기자회견",
+    "review": []
+  },
+  {
+    "id": 11,
+    "slug": "taiwan-youth-generations-common-good-association",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Taiwan Youth Generations Common Good Association",
+      "secondary": "台灣青年世代共好協會",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [
+      "世代共好"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Chang Yu-meng",
+            "secondary": "張育萌"
+          },
+          "role": "Chairperson",
+          "roleLocal": "理事長"
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "사단법인",
+    "themes": [
+      "18세 공민권",
+      "개헌 복결 문턱 하향"
+    ],
+    "activities": "18세 공민권 연대 참여, 개헌 복결 문턱 하향 촉구(2026.10)",
+    "review": [
+      "번역명 — 공식 영문명 확인 필요"
+    ]
+  },
+  {
+    "id": 12,
+    "slug": "g0v",
+    "scope": "national",
+    "country": {
+      "code": "TW",
+      "ko": "대만",
+      "en": "Taiwan"
+    },
+    "base": null,
+    "name": {
+      "primary": "g0v",
+      "secondary": "零時政府",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "none",
+      "people": [],
+      "note": "탈중앙 커뮤니티, 揪松團이 행사 운영"
+    },
+    "links": {
+      "website": "https://g0v.tw",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "coordinator@summit.g0v.tw",
+        "label": "g0v Summit 문의",
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "시빅테크 커뮤니티 (2012~)",
+    "themes": [
+      "시빅테크",
+      "정보공개·개방협업"
+    ],
+    "activities": "정기 해커톤 운영(2026.5 제73회). g0v Summit 2026(2026.5) 개방문화재단·중앙연구원 법률연구소와 공동 개최. 2025.9 해커톤에서 공민과학기술 청년 역량강화 워크숍 병행",
+    "review": []
+  },
+  {
+    "id": 13,
+    "slug": "youth-policy-watch-ngo",
+    "scope": "national",
+    "country": {
+      "code": "MN",
+      "ko": "몽골",
+      "en": "Mongolia"
+    },
+    "base": null,
+    "name": {
+      "primary": "Youth Policy Watch NGO",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "unknown",
+      "people": [],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.policywatch.mn",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "youthpolicywatch@gmail.com",
+        "label": null,
+        "note": "2019 기준"
+      }
+    ],
+    "contactNote": null,
+    "type": "NGO (2014 설립)",
+    "themes": [
+      "선거자금 투명성",
+      "청년 정책 감시"
+    ],
+    "activities": "청년 주도 이니셔티브로 설립. 선거자금 보고 모니터링, UN UPR 보고서 제출. 2026 시민사회 규제 입법 감시 주도로 보고됨",
+    "review": []
+  },
+  {
+    "id": 14,
+    "slug": "wevis",
+    "scope": "national",
+    "country": {
+      "code": "TH",
+      "ko": "태국",
+      "en": "Thailand"
+    },
+    "base": null,
+    "name": {
+      "primary": "WeVis",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Thanisara Ruangdej",
+            "secondary": null
+          },
+          "role": "CEO & Co-founder",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://wevis.info",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": "공식 사이트에 메일·전화 미공개, Facebook·X·Instagram 계정으로만 안내",
+    "type": "시빅테크 (2019~)",
+    "themes": [
+      "시빅테크",
+      "의회 감시",
+      "참여 민주주의"
+    ],
+    "activities": "Parliament Watch, They Work For Us, Bangkok Budgeting, 개헌 참여 도구 DreamCon 운영. 2026.10.26 태국 국회에서 AAPO Regional Con 2026 개최",
+    "review": []
+  },
+  {
+    "id": 15,
+    "slug": "bad-student",
+    "scope": "national",
+    "country": {
+      "code": "TH",
+      "ko": "태국",
+      "en": "Thailand"
+    },
+    "base": null,
+    "name": {
+      "primary": "Bad Student",
+      "secondary": "นักเรียนเลว",
+      "secondaryLang": "th"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "unknown",
+      "people": [],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.badstudent.co",
+      "instagram": null,
+      "facebook": null,
+      "x": "https://x.com/BadStudent_",
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "학생 운동 조직",
+    "themes": [
+      "학생 인권",
+      "교육 민주화"
+    ],
+    "activities": "2020 시위 당시 플래시몹 주도. 2025 'Hope Theatre' 결성, 연극으로 교육·학생권 문제 제기",
+    "review": []
+  },
+  {
+    "id": 16,
+    "slug": "goodgovph",
+    "scope": "national",
+    "country": {
+      "code": "PH",
+      "ko": "필리핀",
+      "en": "Philippines"
+    },
+    "base": null,
+    "name": {
+      "primary": "GoodGovPH",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Dexter Arvin Yang",
+            "secondary": null
+          },
+          "role": "Founder",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": null,
+      "facebook": "https://facebook.com/GoodGovPH",
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "청년주도 비영리 (2019 설립)",
+    "themes": [
+      "굿거버넌스",
+      "반부패",
+      "청년 거버넌스"
+    ],
+    "activities": "UP 학생들이 설립. Filipino Youth Democracy Summit 2025, Good Governance Conference 2025·2026 개최. SK(청년의회) 협력",
+    "review": []
+  },
+  {
+    "id": 17,
+    "slug": "dakila",
+    "scope": "national",
+    "country": {
+      "code": "PH",
+      "ko": "필리핀",
+      "en": "Philippines"
+    },
+    "base": null,
+    "name": {
+      "primary": "DAKILA",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "unknown",
+      "people": [],
+      "note": null
+    },
+    "links": {
+      "website": "https://dakila.org.ph",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@dakila.org.ph",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "email",
+        "value": "mabuhay@dakila.org.ph",
+        "label": "협력 문의",
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "예술가·학생 활동가 집단",
+    "themes": [
+      "청년 정치 어젠다",
+      "인권·민주주의"
+    ],
+    "activities": "2021년부터 전국 청년 협의로 30쪽 분량 청년 어젠다 작성. 2025 중간선거에서 후보 대상 청년 어젠다 지지 서명 캠페인",
+    "review": []
+  },
+  {
+    "id": 18,
+    "slug": "think-policy",
+    "scope": "national",
+    "country": {
+      "code": "ID",
+      "ko": "인도네시아",
+      "en": "Indonesia"
+    },
+    "base": null,
+    "name": {
+      "primary": "Think Policy",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Andhyta F. Utami",
+            "secondary": null
+          },
+          "role": "Founder & CEO",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://thinkpolicy.id",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "partnership@thinkpolicy.id",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "사회적기업 (2019 부트캠프로 시작)",
+    "themes": [
+      "청년 정책참여",
+      "선거 정보"
+    ],
+    "activities": "Think Policy Academy로 청년 리더 1,400명 이상 교육. What Is Up, Indonesia?와 선거 정보 플랫폼 Bijak Memilih 공동 운영",
+    "review": []
+  },
+  {
+    "id": 19,
+    "slug": "kawula17",
+    "scope": "national",
+    "country": {
+      "code": "ID",
+      "ko": "인도네시아",
+      "en": "Indonesia"
+    },
+    "base": null,
+    "name": {
+      "primary": "Kawula17",
+      "secondary": "Yayasan Pelopor Pilihan Tujuhbelas",
+      "secondaryLang": "id"
+    },
+    "aliases": [
+      "PP17"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Maria Angelica Christy Aka",
+            "secondary": null
+          },
+          "role": "Co-founder",
+          "roleLocal": null
+        },
+        {
+          "name": {
+            "primary": "Ervina Dian Irawati",
+            "secondary": null
+          },
+          "role": "Co-founder",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://kawula17.id",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@kawula17.id",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "재단",
+    "themes": [
+      "청년 정치의식 조사",
+      "시민교육"
+    ],
+    "activities": "National Kawula17 Survey 분기 발간(2026 Q1·Q2), 선거법 개정 퀵폴(2026.6). 'Kawula17 Goes to School' 2025 17개 도시",
+    "review": []
+  },
+  {
+    "id": 20,
+    "slug": "feminist-study-circle",
+    "scope": "national",
+    "country": {
+      "code": "ID",
+      "ko": "인도네시아",
+      "en": "Indonesia"
+    },
+    "base": null,
+    "name": {
+      "primary": "Feminist Study Circle",
+      "secondary": "Lingkar Studi Feminis",
+      "secondaryLang": "id"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "unknown",
+      "people": [],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": "https://www.instagram.com/lingkarstudifeminis/",
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "청년 페미니스트 조직",
+    "themes": [
+      "청년 여성 정치교육",
+      "젠더 대표성"
+    ],
+    "activities": "2025.6 '청년 여성 정치교육' 세션 운영. 2025.8 탕에랑 군에 성폭력 대응 SOP 제안. 2026.8 UN Women 청년조직 프로파일",
+    "review": [
+      "번역명 — 공식 영문명 확인 필요"
+    ]
+  },
+  {
+    "id": 21,
+    "slug": "architects-of-diversity",
+    "scope": "national",
+    "country": {
+      "code": "MY",
+      "ko": "말레이시아",
+      "en": "Malaysia"
+    },
+    "base": null,
+    "name": {
+      "primary": "Architects of Diversity",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "AOD"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Jason Wee",
+            "secondary": null
+          },
+          "role": "Co-founder & Executive Director",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://aodmalaysia.com",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "청년주도 비영리 (2018 설립)",
+    "themes": [
+      "소수자·다양성",
+      "민주적 참여"
+    ],
+    "activities": "인종·종교 차별 해소 교육, 교육부 대상 반차별 옹호. Interfaith Youth Alliance(2025). 'Gerak Progresif' 3기 북부(2026.12)",
+    "review": []
+  },
+  {
+    "id": 22,
+    "slug": "undi18",
+    "scope": "national",
+    "country": {
+      "code": "MY",
+      "ko": "말레이시아",
+      "en": "Malaysia"
+    },
+    "base": null,
+    "name": {
+      "primary": "UNDI18",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Qyira Yusri",
+            "secondary": null
+          },
+          "role": "Co-founder",
+          "roleLocal": null
+        },
+        {
+          "name": {
+            "primary": "Tharma Pillai",
+            "secondary": null
+          },
+          "role": "Co-founder",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://undi18.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "청년 풀뿌리 운동 (학생운동으로 시작)",
+    "themes": [
+      "선거연령 하향",
+      "청년 유권자 교육"
+    ],
+    "activities": "헌법 개정으로 선거연령 21세→18세 하향 성과(2019). 이후 유권자 교육 모듈·콘텐츠 제작, Parlimen Digital, Seeds For Democracy, Youth Defence Summit 운영",
+    "review": []
+  },
+  {
+    "id": 23,
+    "slug": "community-for-advocacy-political-education",
+    "scope": "national",
+    "country": {
+      "code": "SG",
+      "ko": "싱가포르",
+      "en": "Singapore"
+    },
+    "base": null,
+    "name": {
+      "primary": "Community for Advocacy & Political Education",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "CAPE"
+    ],
+    "representatives": {
+      "status": "none",
+      "people": [],
+      "note": "자원봉사 청년 운영, 코디네이터 명단 비공개"
+    },
+    "links": {
+      "website": "https://www.capesingapore.com",
+      "instagram": "https://www.instagram.com/cape.sg/",
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "capesingapore@gmail.com",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "비당파 자원봉사 청년 커뮤니티 (2018 학생단체로 시작, 2023.8 독립)",
+    "themes": [
+      "정치 리터러시",
+      "시민역량 강화"
+    ],
+    "activities": "GE2025 유권자 교육 포털 운영, 디지털 매거진 Jom과 싱가포르 첫 유권자 매칭 퀴즈 개발. 2024 Ethos Books에서 'The CAPE Handbook to Advocacy in Singapore' 발간",
+    "review": []
+  },
+  {
+    "id": 24,
+    "slug": "athan",
+    "scope": "national",
+    "country": {
+      "code": "MM",
+      "ko": "미얀마",
+      "en": "Myanmar"
+    },
+    "base": null,
+    "name": {
+      "primary": "Athan",
+      "secondary": "အသံ",
+      "secondaryLang": "my"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "partial",
+      "people": [
+        {
+          "name": {
+            "primary": "Maung Saungkha",
+            "secondary": null
+          },
+          "role": "Founder",
+          "roleLocal": null
+        }
+      ],
+      "note": "현 대표 미확인"
+    },
+    "links": {
+      "website": "https://athanmyanmar.org",
+      "instagram": null,
+      "facebook": "https://www.facebook.com/athan.foe.myanmar",
+      "x": "https://x.com/athan_info",
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@athanmm.org",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "표현의 자유 활동 단체 (2018.1 청년 활동가들이 설립)",
+    "themes": [
+      "표현의 자유",
+      "언론자유 모니터링"
+    ],
+    "activities": "월간 표현의 자유 보고서 발간(2026.3 기준 133개 타운십 통신 차단 집계 등). 군정 선거 기간 탄압 보고서, 2026.6 말 기준 수감 언론인 17명 집계. 2018 네덜란드 Human Rights Tulip Award",
+    "review": [
+      "현지어명 추가 — 표기 확인 필요"
+    ]
+  },
+  {
+    "id": 25,
+    "slug": "young-leaders-for-active-citizenship",
+    "scope": "national",
+    "country": {
+      "code": "IN",
+      "ko": "인도",
+      "en": "India"
+    },
+    "base": null,
+    "name": {
+      "primary": "Young Leaders for Active Citizenship",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "YLAC"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Rohit Kumar",
+            "secondary": null
+          },
+          "role": "Co-founder",
+          "roleLocal": null
+        },
+        {
+          "name": {
+            "primary": "Aparajita Bharti",
+            "secondary": null
+          },
+          "role": "Co-founder",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://theylacproject.com",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "phone",
+        "value": "+91-11-4307-7660",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "form",
+        "value": "https://theylacproject.com/contact-us",
+        "label": "문의 페이지",
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "비영리 (2016 설립)",
+    "themes": [
+      "청년 정책참여",
+      "시민교육"
+    ],
+    "activities": "13~30세 대상 민주 절차·시민참여 프로그램. Mobility Champions 4년차(2026.4), Digital Champions 등",
+    "review": []
+  },
+  {
+    "id": 26,
+    "slug": "netri-foundation",
+    "scope": "national",
+    "country": {
+      "code": "IN",
+      "ko": "인도",
+      "en": "India"
+    },
+    "base": null,
+    "name": {
+      "primary": "NETRI Foundation",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Kanksshi Agarwal",
+            "secondary": null
+          },
+          "role": "Founder",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://netri.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": [
+        {
+          "url": "https://netri.substack.com",
+          "label": null
+        }
+      ]
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "비영리 (2019 설립, 보팔)",
+    "themes": [
+      "여성 정치참여·대표성"
+    ],
+    "activities": "인도 최초 '정치 생태계 여성 인큐베이터·애그리게이터'. 여성 후보·정치 전문가 양성 프로그램, 2023 Netri Summit 개최와 정치 기회 플랫폼 Access Polity 출범",
+    "review": []
+  },
+  {
+    "id": 27,
+    "slug": "youth-policy-forum",
+    "scope": "national",
+    "country": {
+      "code": "BD",
+      "ko": "방글라데시",
+      "en": "Bangladesh"
+    },
+    "base": null,
+    "name": {
+      "primary": "Youth Policy Forum",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "YPF"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Aamer Mostaque Ahmed",
+            "secondary": null
+          },
+          "role": "Executive Director",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://ypfbd.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "contact@ypfbd.org",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "+880 1717331777",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "email",
+        "value": "aamerahmed1989@gmail.com",
+        "label": "ED",
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "청년 정책 플랫폼 (2018 설립)",
+    "themes": [
+      "청년 선거참여",
+      "공약 감시"
+    ],
+    "activities": "2026 총선 앞 소외 청년 선거참여 연구(UNDP). 2026.9 ActionAid와 '청년 공약 추적기' 출범",
+    "review": []
+  },
+  {
+    "id": 28,
+    "slug": "bargad",
+    "scope": "national",
+    "country": {
+      "code": "PK",
+      "ko": "파키스탄",
+      "en": "Pakistan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Bargad",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Sabiha Shaheen",
+            "secondary": null
+          },
+          "role": "Executive Director",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://bargad.org.pk",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@bargad.org.pk",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "+92 42 35779030",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "청년개발 NGO (1997 학생들이 설립)",
+    "themes": [
+      "청년 시민교육·리더십",
+      "청년정책"
+    ],
+    "activities": "Emerging Leaders Academy로 청년 108명에게 민주주의·시민참여 교육(2024). 펀자브·KP·신드 등 주정부 청년정책 수립 지원. 2026.1~3 분기 뉴스레터 발간",
+    "review": []
+  },
+  {
+    "id": 29,
+    "slug": "youth-initiative",
+    "scope": "national",
+    "country": {
+      "code": "NP",
+      "ko": "네팔",
+      "en": "Nepal"
+    },
+    "base": null,
+    "name": {
+      "primary": "Youth Initiative",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Ganga Bahadur Gautam",
+            "secondary": null
+          },
+          "role": "President",
+          "roleLocal": null
+        }
+      ],
+      "note": "14대 회장, 재임 시점 미확인"
+    },
+    "links": {
+      "website": "https://www.youth.org.np",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@youthinitiative.org.np",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "+977-01-4770641",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "청년 NGO (1999 설립)",
+    "themes": [
+      "청년·학생정치 강화",
+      "민주화"
+    ],
+    "activities": "2026.11 National Youth Conference 2026 공동 주최(77개 군 913명). 카트만두 선언 채택",
+    "review": []
+  },
+  {
+    "id": 30,
+    "slug": "women-lead-nepal",
+    "scope": "national",
+    "country": {
+      "code": "NP",
+      "ko": "네팔",
+      "en": "Nepal"
+    },
+    "base": null,
+    "name": {
+      "primary": "Women LEAD Nepal",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Hima Bista",
+            "secondary": null
+          },
+          "role": "Executive Director",
+          "roleLocal": null
+        },
+        {
+          "name": {
+            "primary": "Anjali Sah",
+            "secondary": null
+          },
+          "role": "President",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://women-lead.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@women-lead.org",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "9803182056",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "비영리 (2011 설립)",
+    "themes": [
+      "청년 여성 정치리더십",
+      "페미니스트 리더십"
+    ],
+    "activities": "18~25세 대상 1년 과정 Young Women's Political Leadership Course 운영(2025/26 기수 2026.6 수료, 2026/27 기수 2026.9 시작). 지방정부 현장방문 포함",
+    "review": []
+  },
+  {
+    "id": 31,
+    "slug": "yuwa",
+    "scope": "national",
+    "country": {
+      "code": "NP",
+      "ko": "네팔",
+      "en": "Nepal"
+    },
+    "base": null,
+    "name": {
+      "primary": "YUWA",
+      "secondary": "युवा",
+      "secondaryLang": "ne"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Anita Rawat",
+            "secondary": null
+          },
+          "role": "President",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.yuwa.org.np",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "phone",
+        "value": "+977-9865367517",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "청년 NGO (2009 설립)",
+    "themes": [
+      "청년 시민참여",
+      "젠더평등",
+      "기후정의"
+    ],
+    "activities": "집행부 전원 16~29세로 구성. 2025~26 Plan International Nepal과 청년 캠페인 #UniteForResilience(기후정의·젠더평등) 진행",
+    "review": [
+      "현지어명 추가 — 표기 확인 필요"
+    ]
+  },
+  {
+    "id": 32,
+    "slug": "hami-nepal",
+    "scope": "national",
+    "country": {
+      "code": "NP",
+      "ko": "네팔",
+      "en": "Nepal"
+    },
+    "base": null,
+    "name": {
+      "primary": "Hami Nepal",
+      "secondary": "हामी नेपाल",
+      "secondaryLang": "ne"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Sudan Gurung",
+            "secondary": null
+          },
+          "role": "Founder & President",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.haminepal.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "phone",
+        "value": "+977 9802260017",
+        "label": null,
+        "note": "모금 캠페인 기재"
+      }
+    ],
+    "contactNote": null,
+    "type": "비영리 (2015 결성, 2020 등록)",
+    "themes": [
+      "청년 시민운동",
+      "반부패",
+      "재난구호"
+    ],
+    "activities": "2015 지진 구호로 시작. 2025.9 Gen Z 시위 당시 SNS로 시위 경로·안전수칙 공유하며 조직적으로 참여",
+    "review": [
+      "현지어명 추가 — 표기 확인 필요"
+    ]
+  },
+  {
+    "id": 33,
+    "slug": "hashtag-generation",
+    "scope": "national",
+    "country": {
+      "code": "LK",
+      "ko": "스리랑카",
+      "en": "Sri Lanka"
+    },
+    "base": null,
+    "name": {
+      "primary": "Hashtag Generation",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Senel Wanniarachchi",
+            "secondary": null
+          },
+          "role": "Co-founder & Director",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "비영리 (2015 설립)",
+    "themes": [
+      "청년·여성·소수자 정치참여",
+      "허위정보 대응"
+    ],
+    "activities": "선거기간 SNS 허위정보·혐오 모니터링(PAFFREL·선관위 협력). 선거자금 감시 도구 공동 개발. 2026.2 Global Network Initiative 회원 가입",
+    "review": []
+  },
+  {
+    "id": 34,
+    "slug": "bhutan-centre-for-media-and-democracy",
+    "scope": "national",
+    "country": {
+      "code": "BT",
+      "ko": "부탄",
+      "en": "Bhutan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Bhutan Centre for Media and Democracy",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "BCMD"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Tandin Wangmo",
+            "secondary": null
+          },
+          "role": "Executive Director",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.bcmd.bt",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "bcmd@bcmd.bt",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "+975 2 327903",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "CSO (부탄 최초 등록 CSO)",
+    "themes": [
+      "청년 시민교육",
+      "여성 리더십"
+    ],
+    "activities": "학교 Media and Democracy Club, 청소년 서밋. 2026.9 Bhutan Democracy Forum 2026 개최",
+    "review": []
+  },
+  {
+    "id": 35,
+    "slug": "public-union-novi-ritm",
+    "scope": "national",
+    "country": {
+      "code": "KG",
+      "ko": "키르기스스탄",
+      "en": "Kyrgyzstan"
+    },
+    "base": null,
+    "name": {
+      "primary": "Public Union \"Novi Ritm\"",
+      "secondary": "Новый ритм",
+      "secondaryLang": "ru"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "unknown",
+      "people": [],
+      "note": null
+    },
+    "links": {
+      "website": null,
+      "instagram": "https://www.instagram.com/noviritm/",
+      "facebook": null,
+      "x": null,
+      "others": [
+        {
+          "url": "https://centralasien.org",
+          "label": "파트너"
+        }
+      ]
+    },
+    "linkNote": null,
+    "contacts": [],
+    "contactNote": null,
+    "type": "청년주도 페미니스트 공공연합 (오시, 2014 설립)",
+    "themes": [
+      "청년 시민참여",
+      "성평등"
+    ],
+    "activities": "2026 '시민공간 축소 속 청년 시민참여' 전국 연구 보고서 발간",
+    "review": [
+      "현지어명 추가 — 표기 확인 필요"
+    ]
+  },
+  {
+    "id": 36,
+    "slug": "asean-youth-forum",
+    "scope": "regional",
+    "country": {
+      "code": null,
+      "ko": "동남아",
+      "en": "Southeast Asia"
+    },
+    "base": null,
+    "name": {
+      "primary": "ASEAN Youth Forum",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "AYF"
+    ],
+    "representatives": {
+      "status": "unknown",
+      "people": [],
+      "note": "Regional Coordinator 체제"
+    },
+    "links": {
+      "website": "https://aseanyouthforum.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "secretariat@aseanyouthforum.org",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "청년주도 지역 네트워크 (2009~)",
+    "themes": [
+      "시민공간",
+      "청년 인권·연대"
+    ],
+    "activities": "2026.2 자카르타 SEA Youth Summit 2026 주최(청년 리더 100명 이상)",
+    "review": []
+  },
+  {
+    "id": 37,
+    "slug": "hong-kong-democracy-council",
+    "scope": "diaspora",
+    "country": {
+      "code": "HK",
+      "ko": "홍콩",
+      "en": "Hong Kong"
+    },
+    "base": {
+      "code": "US",
+      "ko": "미국",
+      "en": "United States"
+    },
+    "name": {
+      "primary": "Hong Kong Democracy Council",
+      "secondary": "香港民主委員會",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [
+      "HKDC"
+    ],
+    "representatives": {
+      "status": "partial",
+      "people": [
+        {
+          "name": {
+            "primary": "Anna Kwok",
+            "secondary": null
+          },
+          "role": "Board Chair",
+          "roleLocal": null
+        }
+      ],
+      "note": "현 사무총장 미확인"
+    },
+    "links": {
+      "website": "https://www.hkdc.us",
+      "instagram": null,
+      "facebook": null,
+      "x": "https://x.com/hkdc_us",
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@hkdc.us",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "+1 202-813-9930",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "미국 501(c)(3) 비당파 NGO (2019.9 워싱턴DC 설립)",
+    "themes": [
+      "홍콩 민주주의·자치",
+      "초국가적 탄압 대응"
+    ],
+    "activities": "미 의회 대상 정책 옹호(홍콩 인권민주주의법·자치법 통과 로비), 홍콩 정치 자치 평가 연구, 첫 Hong Kong Summit 개최. 미 하원 중국특위 증언",
+    "review": [
+      "현지어명 추가 — 표기 확인 필요"
+    ]
+  },
+  {
+    "id": 38,
+    "slug": "hong-kong-watch",
+    "scope": "diaspora",
+    "country": {
+      "code": "HK",
+      "ko": "홍콩",
+      "en": "Hong Kong"
+    },
+    "base": {
+      "code": "GB",
+      "ko": "영국",
+      "en": "United Kingdom"
+    },
+    "name": {
+      "primary": "Hong Kong Watch",
+      "secondary": "香港監察",
+      "secondaryLang": "zh-Hant"
+    },
+    "aliases": [],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Benedict Rogers",
+            "secondary": null
+          },
+          "role": "Co-founder, Chair & Chief Executive",
+          "roleLocal": null
+        }
+      ],
+      "note": null
+    },
+    "links": {
+      "website": "https://www.hongkongwatch.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "media@hongkongwatch.org",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "영국 기반 NGO",
+    "themes": [
+      "홍콩 인권·자유",
+      "디아스포라 청년 정치참여"
+    ],
+    "activities": "Youth Initiative Programme(영국·미국·캐나다)으로 디아스포라 청년에게 시민교육·의회 옹호 훈련. 2026.9 워싱턴DC 청년 훈련 컨퍼런스, 2026.10 영국 워크숍. 초국가적 탄압 조사 보고서 발간",
+    "review": [
+      "현지어명 추가 — 표기 확인 필요"
+    ]
+  },
+  {
+    "id": 39,
+    "slug": "students-for-a-free-tibet",
+    "scope": "diaspora",
+    "country": {
+      "code": null,
+      "ko": "티베트",
+      "en": "Tibet"
+    },
+    "base": {
+      "code": "US",
+      "ko": "미국",
+      "en": "United States"
+    },
+    "name": {
+      "primary": "Students for a Free Tibet",
+      "secondary": null,
+      "secondaryLang": null
+    },
+    "aliases": [
+      "SFT"
+    ],
+    "representatives": {
+      "status": "confirmed",
+      "people": [
+        {
+          "name": {
+            "primary": "Tenzin Myinlek",
+            "secondary": null
+          },
+          "role": "Executive Director",
+          "roleLocal": null
+        }
+      ],
+      "note": "2026 기준"
+    },
+    "links": {
+      "website": "https://studentsforafreetibet.org",
+      "instagram": null,
+      "facebook": null,
+      "x": null,
+      "others": []
+    },
+    "linkNote": null,
+    "contacts": [
+      {
+        "type": "email",
+        "value": "info@studentsforafreetibet.org",
+        "label": null,
+        "note": null
+      },
+      {
+        "type": "phone",
+        "value": "+1 212-358-0071",
+        "label": null,
+        "note": null
+      }
+    ],
+    "contactNote": null,
+    "type": "글로벌 풀뿌리 네트워크 (1994 뉴욕 설립)",
+    "themes": [
+      "티베트 인권·자유",
+      "비폭력 직접행동"
+    ],
+    "activities": "2026.7 뉴욕 UN 본부 앞 봉쇄 시위(참여 활동가 19~28세). 2026.5 중서부·서부 지역 컨퍼런스. Tibet Lobby Day 2026 공동 참여",
+    "review": []
+  }
+]
