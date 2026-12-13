@@ -32,12 +32,17 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-oss-pop{position:absolute;right:32px;bottom:calc(32px + 44px + 12px);width:min(680px,calc(100% - 64px));max-height:calc(100vh - 120px);overflow:auto;box-sizing:border-box;padding:20px;background:#faf9f6;border:3px solid #020024;border-radius:24px;box-shadow:6px 8px 4px 0 #fcf5af;z-index:500}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}.t th,.t td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #02002433}.t thead th{border-bottom:2px solid #020024}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .yn-panel dt{font-weight:700}.yn-panel dd{margin:0}
-@media (max-width:900px){.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
+/* Stacked layout: the globe drops under the intro once main's content box is narrower than intro 360 + gap 48 + globe 560.
+   A container query on main matches that exactly (a viewport breakpoint missed 900–1030px, where the open panel pushed the globe off-screen). */
+.yn-main{container:yn-main/inline-size}
+@container yn-main (max-width:967.98px){.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
 @media (prefers-reduced-motion:reduce){.yn-pin i::after{animation:none}.yn-globe,.yn-intro{transition:none}}
+/* With the panel open the globe slides left, so the info popover (normally left of the stacked buttons) would leave the screen: open it to their right. */
+@container yn-main (min-width:968px){@container yn-globe (min-width:640px){.yn-globe.is-open .yn-info{right:auto;left:calc(100% + 16px)}}}
 /* Below its full 640px the globe leaves no room for the stacked zoom buttons in its corner:
    put them in a smaller row under the globe instead (depends on the globe's width, not the viewport's). */
-.yn-globe-col{container-type:inline-size}
-@container (max-width:639px){
+.yn-globe-col{container:yn-globe/inline-size}
+@container yn-globe (max-width:639px){
 .yn-globe{margin-bottom:56px}
 .yn-zoom{left:50%;bottom:-56px;transform:translateX(-50%);flex-direction:row;align-items:center}
 .yn-zoom button{width:40px;height:40px}
