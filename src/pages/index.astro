@@ -6,6 +6,17 @@ import '../network.css';
 import { Mark, Button } from '../soople/index.tsx';
 import Network from '../components/Network.tsx';
 import logo from '../assets/younan-logo.png';
+import '@fortawesome/fontawesome-svg-core/styles.css';
+import { config } from '@fortawesome/fontawesome-svg-core';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+
+config.autoAddCss = false; // the stylesheet is imported above; rendered on the server, no runtime CSS injection
+
+const credits = [
+  { role: 'Founder / Product Manager', name: 'Sohee Yang', email: 'official@younanmovement.org' },
+  { role: 'Developer', name: 'Seung-hyeon Lim', email: 'kevinlim17@icloud.com' }
+];
 ---
 <!doctype html>
 <html lang="en">
@@ -33,8 +44,15 @@ import logo from '../assets/younan-logo.png';
 </nav>
 </header>
 <Network client:load />
-<footer style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 32px; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #02002433; font-size: 14px; line-height: 22px;">
+<footer style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; padding: 20px 32px 32px; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #02002433; font-size: 14px; line-height: 22px;">
+<div style="display: flex; flex-direction: column; gap: 6px;">
 <p style="margin: 0; color: #5c5b6b;"><b style="color: #020024;">Younan Global Fellows</b> · Our network</p>
+<ul class="yn-credits">
+{credits.map((c) => (
+<li><span style="color: #5c5b6b;">{c.role}:</span> <b>{c.name}</b> <a href={`mailto:${c.email}`}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />{c.email}</a></li>
+))}
+</ul>
+</div>
 <details class="yn-oss">
 <summary class="so-btn">Open source &amp; data</summary>
 <div class="yn-oss-pop">
