@@ -308,7 +308,8 @@ export default class Network extends Component<Props, State> {
     const allCodes = new Set(vis.flatMap((p) => p.codes));
     ctx.fillStyle = '#fcf5af';
     if (litCodes.size && ringPath([...litCodes].map((k) => BORDERS[k]))) ctx.fill('evenodd');
-    const r = Math.max(1, w / 360) * Math.sqrt(this.zoom);
+    // Dot size scales with the grid spacing (the design was drawn for a 1.8° grid), so a denser grid doesn't merge into blobs.
+    const r = Math.max(1, w / 360) * Math.sqrt(this.zoom) * Math.sqrt(GEO.step / 1.8);
     ctx.fillStyle = '#020024';
     for (const d of this.dots) {
       const dl = d[2] - rot, cl = Math.cos(dl), cosc = s0 * d[0] + c0 * d[1] * cl;

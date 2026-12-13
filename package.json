@@ -5,7 +5,8 @@
     "build": "astro check && astro build",
     "preview": "astro preview",
     "check:base": "node tools/check-base.ts",
-    "check": "astro check"
+    "check": "astro check",
+    "build:land": "node tools/build-land.ts"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",
@@ -23,9 +24,15 @@
   },
   "devDependencies": {
     "@astrojs/check": "^0.9.12",
+    "@types/d3-geo": "^3.1.1",
+    "@types/geojson": "^7946.0.16",
     "@types/node": "^22.20.8",
     "@types/react": "^19.3.3",
     "@types/react-dom": "^19.3.0",
-    "typescript": "^6.0.3"
+    "@types/topojson-client": "^3.1.5",
+    "d3-geo": "^3.1.2",
+    "topojson-client": "^3.1.0",
+    "typescript": "^6.0.3",
+    "world-atlas": "^2.0.2"
   }
 }
