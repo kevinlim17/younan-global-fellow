@@ -27,8 +27,9 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-zoom button{width:44px;height:44px;border-radius:50%;border:2px solid #020024;background:#c1dbf6;color:#020024;box-shadow:3px 4px 2px 0 #fcf5af;display:grid;place-items:center;cursor:pointer;padding:0}.yn-zoom button:hover{background:#e3eefa}.yn-zoom button:disabled{opacity:.45;cursor:default}
 .yn-zoom .yn-info-btn{margin-top:8px;background:#faf9f6}.yn-zoom .yn-info-btn[aria-expanded="true"]{background:#4f5b69;color:#faf9f6}
 .yn-info{position:absolute;right:calc(100% + 16px);bottom:0;width:300px;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#faf9f6;border:2px solid #020024;border-radius:12px;box-shadow:3px 4px 2px 0 #fcf5af;font-size:13px;line-height:20px;cursor:auto}
-.yn-oss{position:relative}.yn-oss>summary{list-style:none}.yn-oss>summary::-webkit-details-marker{display:none}
-.yn-oss-pop{position:absolute;right:0;bottom:calc(100% + 12px);width:min(680px,calc(100vw - 64px));box-sizing:border-box;padding:20px;background:#faf9f6;border:3px solid #020024;border-radius:24px;box-shadow:6px 8px 4px 0 #fcf5af;z-index:500}
+/* The popover is placed against the footer, not the button: the footer wraps on narrow screens and moves the button left. */
+.yn-footer{position:relative}.yn-oss{position:static}.yn-oss>summary{list-style:none}.yn-oss>summary::-webkit-details-marker{display:none}
+.yn-oss-pop{position:absolute;right:32px;bottom:calc(32px + 44px + 12px);width:min(680px,calc(100% - 64px));max-height:calc(100vh - 120px);overflow:auto;box-sizing:border-box;padding:20px;background:#faf9f6;border:3px solid #020024;border-radius:24px;box-shadow:6px 8px 4px 0 #fcf5af;z-index:500}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}.t th,.t td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #02002433}.t thead th{border-bottom:2px solid #020024}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .yn-panel dt{font-weight:700}.yn-panel dd{margin:0}
 @media (max-width:900px){.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
@@ -46,3 +47,15 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-credits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
 .yn-credits a{text-decoration:none;white-space:nowrap}.yn-credits a:hover{text-decoration:underline}
 .yn-credits svg{color:#4f5b69;margin-right:6px}
+.yn-oss-pop .t th,.yn-oss-pop .t td{overflow-wrap:break-word}
+/* Narrow: three columns don't fit, so each row becomes "project · license" over "used for". */
+@media (max-width:560px){
+.yn-oss-pop{padding:16px}
+.yn-oss-pop .t thead{display:none}
+.yn-oss-pop .t,.yn-oss-pop .t tbody{display:block}
+.yn-oss-pop .t tr{display:grid;grid-template-columns:auto minmax(0,1fr);gap:2px 12px;padding:10px 0;border-bottom:1px solid #02002433}
+.yn-oss-pop .t tbody tr:last-child{border-bottom:0}
+.yn-oss-pop .t th,.yn-oss-pop .t td{padding:0;border:0}.yn-oss-pop .t th{white-space:nowrap}
+.yn-oss-pop .t td:nth-of-type(1){grid-row:2;grid-column:1/-1;color:#5c5b6b}
+.yn-oss-pop .t td:nth-of-type(2){grid-row:1;grid-column:2;text-align:right}
+}
