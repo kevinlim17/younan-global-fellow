@@ -108,6 +108,8 @@ function centreOf(points: LatLon[]): LatLon {
 }
 const safeUrl = (u: string | null | undefined) => (/^https?:\/\//.test(u || '') ? u : null);
 const plural = (n: number) => n + (n === 1 ? ' organization' : ' organizations');
+// Flag emoji from an ISO 3166 code: each letter maps to a regional indicator symbol. Places without a code (regions, Tibet) get none.
+const flag = (code: string | null) => (code && /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)) : '');
 
 function orgView(o: Org, place: Shown) {
   const people = o.representatives.people.map((r) => ({
@@ -502,14 +504,14 @@ export default class Network extends Component<Props, State> {
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: 12, padding: '12px 16px 8px 20px' }}>
                 {multi
                   ? <button type="button" className="yn-ghost" onClick={() => this.select(place.key)}><svg {...ICON} strokeLinejoin="round"><path d="M15 6l-6 6 6 6"></path></svg>{place.en}</button>
-                  : <span style={LABEL}>{kicker}</span>}
+                  : <span style={{ ...LABEL, fontSize: 14, lineHeight: '20px' }}>{kicker}</span>}
                 <button type="button" aria-label="Close" onClick={this.close} style={{ flex: 'none', width: 44, height: 44, borderRadius: '50%', border: '2px solid #020024', background: '#faf9f6', color: '#020024', display: 'grid', placeItems: 'center', cursor: 'pointer' }}><svg {...ICON}><path d="M6 6l12 12M18 6L6 18"></path></svg></button>
               </div>
               <div style={{ overflowY: 'auto', padding: '4px 24px 24px', display: 'flex', flexDirection: 'column', gap: 16 }}>
                 {!o && (
                   <>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <h2 style={H2}>{place.en}</h2>
+                      <h2 style={H2}>{flag(place.code) && <span aria-hidden="true" style={{ marginRight: 8 }}>{flag(place.code)}</span>}{place.en}</h2>
                       <p style={SUB}>{plural(place.shown.length)}</p>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
