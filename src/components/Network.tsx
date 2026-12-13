@@ -1,7 +1,7 @@
 // "Our network" intro + globe + panel, ported line for line from the design board's script (Main.dc.html).
 import { Component } from 'react';
 import type { CSSProperties, KeyboardEvent, MouseEvent, PointerEvent, SVGProps } from 'react';
-import { Button, Chip, Tag } from '../soople/index.tsx';
+import { Button, Chip, Tag } from '../design/index.tsx';
 import GEO from './geo.ts';
 import ORGS from '../../data/organizations.json';
 

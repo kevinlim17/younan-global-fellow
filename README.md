@@ -23,7 +23,7 @@ Node 22.18+ (runs `tools/check-base.ts` with Node's built-in TypeScript support)
 | `src/pages/index.astro` | Page shell: header, footer, styles |
 | `src/components/Network.tsx` | Intro, globe, pins and panel (React island) |
 | `src/components/geo.ts` | Natural Earth land dots and borders (generated, do not edit) |
-| `src/soople/` | Soople System components and CSS |
+| `src/design/` | Soople System components and CSS |
 | `src/assets/` | NanumSquare Neo fonts, logo |
 | `data/organizations.json` | The organizations shown on the globe |
 | `tools/check-base.ts` | Subpath URL check |
