@@ -2,9 +2,10 @@
   "name": "younan-global-fellow",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
+    "build": "astro check && astro build",
     "preview": "astro preview",
-    "check:base": "node tools/check-base.mjs"
+    "check:base": "node tools/check-base.ts",
+    "check": "astro check"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.0",
@@ -15,6 +16,13 @@
   "private": true,
   "type": "module",
   "engines": {
-    "node": ">=22"
+    "node": ">=22.18"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@types/node": "^22.20.8",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^6.0.3"
   }
 }

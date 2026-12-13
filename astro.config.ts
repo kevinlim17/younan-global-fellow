@@ -1,4 +1,3 @@
-// @ts-check
 import { writeFileSync } from 'node:fs';
 import { defineConfig } from 'astro/config';
 import react from '@astrojs/react';
