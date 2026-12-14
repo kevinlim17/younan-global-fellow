@@ -18,6 +18,7 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-org:hover{background:#e3eefa}.yn-org:focus-visible,.yn-ghost:focus-visible{outline:3px solid #020024;outline-offset:3px}
 .yn-ghost{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 4px;border:0;background:none;color:#020024;font-family:inherit;font-size:14px;font-weight:700;cursor:pointer}
 .yn-globe{transition:transform .55s cubic-bezier(.2,.7,.2,1)}.yn-globe.is-open{transform:translateX(-80%)}
+.yn-lede{max-width:460px}
 .yn-intro{transition:opacity .3s ease}.yn-intro.is-open{opacity:0;pointer-events:none}
 .yn-base{position:absolute;display:flex;align-items:center;gap:6px;margin:-7px 0 0 -7px;pointer-events:none;z-index:150}
 .yn-base i{flex:none;width:14px;height:14px;box-sizing:border-box;border-radius:50%;background:#4f5b69;border:2px solid #020024;box-shadow:0 0 0 2px #faf9f6}
@@ -35,7 +36,7 @@ a{color:#020024}a:hover{color:#4f5b69}
 /* Stacked layout: the globe drops under the intro once main's content box is narrower than intro 360 + gap 48 + globe 560.
    A container query on main matches that exactly (a viewport breakpoint missed 900–1030px, where the open panel pushed the globe off-screen). */
 .yn-main{container:yn-main/inline-size}
-@container yn-main (max-width:967.98px){.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
+@container yn-main (max-width:967.98px){.yn-lede{max-width:none}.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
 @media (prefers-reduced-motion:reduce){.yn-pin i::after{animation:none}.yn-globe,.yn-intro{transition:none}}
 /* With the panel open the globe slides left, so the info popover (normally left of the stacked buttons) would leave the screen: open it to their right. */
 @container yn-main (min-width:968px){@container yn-globe (min-width:640px){.yn-globe.is-open .yn-info{right:auto;left:calc(100% + 16px)}}}
@@ -49,6 +50,8 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-zoom .yn-info-btn{margin:0 0 0 8px}
 .yn-info{left:50%;right:auto;bottom:calc(100% + 12px);transform:translateX(-50%);width:min(300px,calc(100cqw - 16px));box-sizing:border-box}
 }
+/* Footer: the site name leads, the credits sit below it at body-small size. */
+.yn-footer-title{margin:0;font-size:18px;line-height:26px;color:#5c5b6b}.yn-footer-title b{font-weight:800;color:#020024}
 .yn-credits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
 .yn-credits a{text-decoration:none;white-space:nowrap}.yn-credits a:hover{text-decoration:underline}
 .yn-credits svg{color:#4f5b69;margin-right:6px}
