@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="22 18 262 262">
+  <filter id="glow" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="5"/></filter>
+  <g fill="#fff3a6" filter="url(#glow)">
+    <circle cx="151" cy="141" r="110"/>
+    <circle cx="216" cy="226" r="58"/>
+  </g>
+  <g stroke="#020024" stroke-width="5">
+    <circle cx="145" cy="133" r="110" fill="#c4dcf5"/>
+    <circle cx="210" cy="218" r="58" fill="#6e7d8f"/>
+  </g>
+</svg>

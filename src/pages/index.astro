@@ -6,6 +6,7 @@ import '../network.css';
 import { Mark, Button } from '../design/index.tsx';
 import Network from '../components/Network.tsx';
 import logo from '../assets/younan-logo.png';
+import favicon from '../assets/favicon.svg';
 import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
@@ -23,6 +24,7 @@ const credits = [
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/svg+xml" href={favicon.src}>
 <title>Global Collaboratives with Younan — Our network</title>
 <meta name="description" content="Youth-led organizations working for democracy and political participation across Asia.">
 </head>
