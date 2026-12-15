@@ -463,8 +463,7 @@ export default class Network extends Component<Props, State> {
     return (
       <main className="yn-main" style={{ maxWidth: 1376, margin: '0 auto', boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 48 }}>
         <section className={'yn-intro' + (place ? ' is-open' : '')} style={{ flex: '1 1 360px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
-          <p style={{ margin: 0, fontSize: 32, lineHeight: '41.6px', fontWeight: 300 }}>Global Collaboratives with Younan,</p>
-          <h1 style={{ margin: '-12px 0 0', fontSize: 56, lineHeight: '60px', fontWeight: 900, letterSpacing: -1 }}>Our network</h1>
+          <h1 className="yn-title">Asia’s NextGen Democracy Movements &amp;&nbsp;Initiatives</h1>
           <p className="yn-lede" style={{ margin: 0, fontSize: 16, lineHeight: '28px', textWrap: 'pretty' }}>Youth-led organizations working for democracy and political participation across Asia. Turn the globe, hover a country to light up its borders, and click it to meet its organizations.</p>
           <div role="group" aria-label="Filter by scope" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {SCOPES.filter(([k]) => counts[k]).map(([k, label]) => (
