@@ -22,13 +22,16 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-menu-btn:focus-visible,.yn-nav a:focus-visible{outline:3px solid #020024;outline-offset:2px}
 .yn-globe{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.yn-globe.is-over{cursor:pointer}.yn-globe.is-drag{cursor:grabbing}
 .yn-pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;font-family:inherit}
-.yn-pin i{position:relative;display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fcf5af;border:2.5px solid #020024;color:#020024;font-style:normal;font-size:12px;font-weight:800;line-height:1;transition:transform .15s ease}
+.yn-pin i{position:relative;display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fcf5af;border:2.5px solid #020024;color:#020024;font-style:normal;font-size:12px;font-weight:800;line-height:1;transition:transform .15s ease,background-color .25s ease,color .25s ease}
 .yn-pin i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid #020024;opacity:0;animation:yn-ring 2.6s ease-out infinite}
-.yn-globe.is-open .yn-pin:not(.is-sel) i::after{animation:none}
 .yn-pin.is-alt i{background:#e3eefa;border-style:dashed}
 .yn-pin:hover i,.yn-pin:focus-visible i,.yn-pin.is-hover i{transform:scale(1.2)}
 .yn-pin.is-sel i{background:#4f5b69;color:#faf9f6;border-style:solid;box-shadow:0 0 0 3px #faf9f6,0 0 0 5.5px #020024}
 .yn-pin:focus-visible{outline:3px solid #020024;outline-offset:-4px}
+/* While a place is open the other pins step back: no ring, greyer fill and number. Hover or focus brings the colour back. */
+.yn-globe.is-open .yn-pin:not(.is-sel) i::after{animation:none}
+.yn-globe.is-open .yn-pin:not(.is-sel,.is-hover,:hover,:focus-visible) i{color:#66657a}
+.yn-globe.is-open .yn-pin:not(.is-sel,.is-alt,.is-hover,:hover,:focus-visible) i{background:#efeddd}
 /* Flag planted in the open place's pin: the pole drops in from above, then the cloth sways. Places without a national flag get a plain pennant. */
 .yn-flag{position:absolute;left:50%;bottom:calc(50% + 13px);width:3px;height:40px;margin-left:-1.5px;border-radius:2px 2px 0 0;background:#020024;pointer-events:none;transform-origin:50% 100%;animation:yn-plant .5s cubic-bezier(.3,1.5,.5,1) both}
 .yn-flag-cloth{position:absolute;left:0;top:0;width:33px;height:23px;box-sizing:border-box;overflow:hidden;background:#fcf5af;border:2.5px solid #020024;border-radius:2px 5px 5px 2px;transform-origin:0 50%;animation:yn-wave 1.8s ease-in-out .5s infinite}
@@ -62,7 +65,7 @@ a{color:#020024}a:hover{color:#4f5b69}
    A container query on main matches that exactly (a viewport breakpoint missed 900–1030px, where the open panel pushed the globe off-screen). */
 .yn-main{container:yn-main/inline-size;padding:var(--title-gap) var(--inset) 72px}
 @container yn-main (max-width:967.98px){.yn-lede{max-width:none}.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
-@media (prefers-reduced-motion:reduce){.yn-pin i::after,.yn-flag,.yn-flag-cloth{animation:none}.yn-globe,.yn-intro{transition:none}}
+@media (prefers-reduced-motion:reduce){.yn-pin i{transition:none}.yn-pin i::after,.yn-flag,.yn-flag-cloth{animation:none}.yn-globe,.yn-intro{transition:none}}
 /* With the panel open the globe slides left, so the info popover (normally left of the stacked buttons) would leave the screen: open it to their right. */
 @container yn-main (min-width:968px){@container yn-globe (min-width:640px){.yn-globe.is-open .yn-info{right:auto;left:calc(100% + 16px)}}}
 /* Below its full 640px the globe leaves no room for the stacked zoom buttons in its corner:
