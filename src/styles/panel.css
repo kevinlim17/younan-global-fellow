@@ -1,0 +1,66 @@
+/* Panel of the open place: the list of its organizations, or one organization in detail. */
+.yn-panel {
+  position: absolute; right: 0; top: 24px; z-index: 400; display: flex; flex-direction: column;
+  width: 448px; max-height: 664px; box-sizing: border-box; overflow: hidden;
+  background: var(--paper); border: 3px solid var(--ink); border-radius: 24px; box-shadow: var(--shadow-lg);
+}
+.yn-panel h2 { margin: 0; font-size: 24px; line-height: 31.2px; font-weight: 800; }
+.yn-sub { margin: 0; font-size: 14px; line-height: 22px; color: var(--ink-muted); }
+
+/* Stacked layout (see network.css): the panel opens below the globe. */
+@container yn-main (max-width: 967.98px) {
+  .yn-panel { position: static; width: 100%; max-width: 520px; margin-top: 24px; }
+}
+
+/* ---- Top bar ---- */
+
+.yn-panel-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 16px 8px 20px; }
+.yn-kicker { font-size: 14px; line-height: 20px; font-weight: 700; color: var(--ink-muted); }
+.yn-ghost {
+  display: inline-flex; align-items: center; gap: 6px; min-height: 44px; padding: 0 4px; border: 0; background: none;
+  color: var(--ink); font-family: inherit; font-size: 14px; font-weight: 700; cursor: pointer;
+}
+.yn-close {
+  flex: none; display: grid; place-items: center; width: 44px; height: 44px; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--paper); color: var(--ink);
+}
+.yn-panel-body { display: flex; flex-direction: column; gap: 16px; overflow-y: auto; padding: 4px 24px 24px; }
+
+/* ---- Place: list of organizations ---- */
+
+.yn-place-head { display: flex; flex-direction: column; gap: 2px; }
+.yn-flag-chip {
+  display: inline-block; width: 32px; height: 22px; box-sizing: border-box; margin-right: 10px; vertical-align: -2px;
+  object-fit: cover; background: var(--paper); border: 2px solid var(--ink); border-radius: 4px;
+}
+
+.yn-org-list { display: flex; flex-direction: column; gap: 10px; }
+.yn-org {
+  display: flex; flex-direction: column; gap: 6px; width: 100%; padding: 14px 16px; text-align: left; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 12px; background: var(--paper); color: var(--ink); font-family: inherit;
+}
+.yn-org:hover { background: var(--sky-soft); }
+.yn-org:focus-visible, .yn-ghost:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+.yn-org-name { font-size: 16px; line-height: 22px; font-weight: 800; }
+.yn-org-local { font-size: 14px; line-height: 20px; color: var(--ink-muted); }
+.yn-org-type { font-size: 12px; line-height: 18px; color: var(--ink-muted); }
+.yn-org .so-tags { margin-top: 2px; }
+
+/* ---- Organization in detail ---- */
+
+.yn-org-head { display: flex; flex-direction: column; gap: 4px; }
+.yn-org-secondary { margin: 0; font-size: 16px; line-height: 24px; }
+
+.yn-facts {
+  display: grid; grid-template-columns: 132px minmax(0, 1fr); gap: 8px 16px; margin: 0; padding: 12px 0;
+  border-top: 1px solid var(--hairline); border-bottom: 1px solid var(--hairline); font-size: 14px; line-height: 22px;
+}
+.yn-facts dt { font-weight: 700; }
+.yn-facts dd { margin: 0; }
+.yn-people { display: flex; flex-direction: column; gap: 4px; }
+
+.yn-section { display: flex; flex-direction: column; gap: 4px; }
+.yn-activities { margin: 0; font-size: 15px; line-height: 26px; }
+.yn-org-action { display: flex; flex-wrap: wrap; gap: 12px; }
+.yn-contacts { font-size: 14px; line-height: 22px; }
+.yn-links { gap: 6px; }

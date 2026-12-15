@@ -1,0 +1,16 @@
+/* Main section: intro and globe side by side, stacked when they don't fit. */
+.yn-main {
+  container: yn-main / inline-size;
+  display: flex; flex-wrap: wrap; align-items: center; gap: 48px;
+  max-width: var(--page-width); margin: 0 auto; box-sizing: border-box; padding: var(--title-gap) var(--inset) 72px;
+}
+.yn-globe-col {
+  container: yn-globe / inline-size;
+  position: relative; display: flex; justify-content: center; flex: 1 1 560px; min-width: 0;
+}
+
+/* Stacked layout, here and in the other files: the globe drops under the intro once main's content box is narrower than
+   intro 360 + gap 48 + globe 560. A viewport breakpoint can't match that exactly. */
+@container yn-main (max-width: 967.98px) {
+  .yn-globe-col { flex-direction: column; align-items: center; }
+}

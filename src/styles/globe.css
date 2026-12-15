@@ -1,0 +1,144 @@
+.yn-globe {
+  position: relative; width: 100%; max-width: 640px; aspect-ratio: 1 / 1;
+  cursor: grab; touch-action: pan-y; user-select: none; -webkit-user-select: none;
+  transition: transform 0.55s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.yn-globe.is-over { cursor: pointer; }
+.yn-globe.is-drag { cursor: grabbing; }
+/* Makes room for the panel. */
+.yn-globe.is-open { transform: translateX(-80%); }
+.yn-globe:focus-visible { outline: 3px solid var(--ink); outline-offset: 8px; border-radius: 50%; }
+
+.yn-ocean { position: absolute; inset: 0; border-radius: 50%; background: var(--sky); border: 3px solid var(--ink); box-shadow: var(--shadow-lg); }
+.yn-map { position: absolute; left: 3px; top: 3px; width: calc(100% - 6px); height: calc(100% - 6px); border-radius: 50%; }
+
+/* ---- Pins ---- */
+
+/* The button is a 44px touch target; the visible disc is the <i> inside. */
+.yn-pin {
+  position: absolute; width: 44px; height: 44px; margin: -22px 0 0 -22px; padding: 0;
+  display: grid; place-items: center; border: 0; border-radius: 50%; background: none; font-family: inherit; cursor: pointer;
+}
+.yn-pin i {
+  position: relative; display: grid; place-items: center; width: 28px; height: 28px; box-sizing: border-box;
+  border: 2.5px solid var(--ink); border-radius: 50%; background: var(--glow); color: var(--ink);
+  font-style: normal; font-size: 12px; font-weight: 800; line-height: 1;
+  transition: transform 0.15s ease, background-color 0.25s ease, color 0.25s ease;
+}
+/* Pulsing ring */
+.yn-pin i::after {
+  content: ''; position: absolute; inset: -8px; border: 2px solid var(--ink); border-radius: 50%;
+  opacity: 0; animation: yn-ring 2.6s ease-out infinite;
+}
+/* Only regional or diaspora organizations */
+.yn-pin.is-alt i { background: var(--sky-soft); border-style: dashed; }
+.yn-pin:hover i, .yn-pin:focus-visible i, .yn-pin.is-hover i { transform: scale(1.2); }
+.yn-pin.is-sel i {
+  background: var(--slate-deep); color: var(--paper); border-style: solid;
+  box-shadow: 0 0 0 3px var(--paper), 0 0 0 5.5px var(--ink);
+}
+.yn-pin:focus-visible { outline: 3px solid var(--ink); outline-offset: -4px; }
+
+/* While a place is open the other pins step back: no ring, greyer fill and number. Hover or focus brings the colour back. */
+.yn-globe.is-open .yn-pin:not(.is-sel) i::after { animation: none; }
+.yn-globe.is-open .yn-pin:not(.is-sel, .is-hover, :hover, :focus-visible) i { color: #66657a; }
+.yn-globe.is-open .yn-pin:not(.is-sel, .is-alt, .is-hover, :hover, :focus-visible) i { background: #efeddd; }
+
+@keyframes yn-ring {
+  from { transform: scale(0.55); opacity: 0.6; }
+  to { transform: scale(1.45); opacity: 0; }
+}
+
+/* ---- Flag planted in the open place's pin: the pole drops in from above, then the cloth sways ---- */
+
+.yn-flag {
+  position: absolute; left: 50%; bottom: calc(50% + 13px); width: 3px; height: 40px; margin-left: -1.5px;
+  border-radius: 2px 2px 0 0; background: var(--ink); pointer-events: none;
+  transform-origin: 50% 100%; animation: yn-plant 0.5s cubic-bezier(0.3, 1.5, 0.5, 1) both;
+}
+.yn-flag-cloth {
+  position: absolute; left: 0; top: 0; width: 33px; height: 23px; box-sizing: border-box; overflow: hidden;
+  border: 2.5px solid var(--ink); border-radius: 2px 5px 5px 2px; background: var(--glow);
+  transform-origin: 0 50%; animation: yn-wave 1.8s ease-in-out 0.5s infinite;
+}
+.yn-flag-cloth img { display: block; width: 100%; height: 100%; object-fit: cover; background: var(--paper); }
+
+@keyframes yn-plant {
+  0% { transform: translateY(-36px); opacity: 0; }
+  60% { opacity: 1; }
+  100% { transform: none; opacity: 1; }
+}
+@keyframes yn-wave {
+  0%, 100% { transform: skewY(0); }
+  50% { transform: skewY(-5deg) scaleX(0.95); }
+}
+
+/* ---- Labels on the globe ---- */
+
+.yn-tip {
+  position: absolute; z-index: 300; transform: translate(-50%, calc(-100% - 24px)); pointer-events: none;
+  display: flex; align-items: baseline; gap: 8px; padding: 6px 14px; white-space: nowrap; font-size: 14px; line-height: 20px;
+  background: var(--paper); border: 2px solid var(--ink); border-radius: 999px; box-shadow: var(--shadow-sm);
+}
+.yn-tip span { color: var(--ink-muted); }
+
+.yn-base { position: absolute; z-index: 150; display: flex; align-items: center; gap: 6px; margin: -7px 0 0 -7px; pointer-events: none; }
+.yn-base i {
+  flex: none; width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 50%;
+  background: var(--slate-deep); box-shadow: 0 0 0 2px var(--paper);
+}
+.yn-base span {
+  padding: 2px 8px; border: 2px solid var(--ink); border-radius: 999px; background: var(--paper);
+  font-size: 12px; line-height: 16px; font-weight: 700; white-space: nowrap;
+}
+
+/* ---- Zoom and help buttons ---- */
+
+.yn-zoom { position: absolute; left: 0; bottom: 0; z-index: 250; display: flex; flex-direction: column; gap: 8px; }
+.yn-zoom button {
+  display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+  border: 2px solid var(--ink); border-radius: 50%; background: var(--sky); color: var(--ink); box-shadow: var(--shadow-sm);
+}
+.yn-zoom button:hover { background: var(--sky-soft); }
+.yn-zoom button:disabled { opacity: 0.45; cursor: default; }
+.yn-zoom .yn-info-btn { margin-top: 8px; background: var(--paper); }
+.yn-zoom .yn-info-btn[aria-expanded='true'] { background: var(--slate-deep); color: var(--paper); }
+
+.yn-info {
+  position: absolute; right: calc(100% + 16px); bottom: 0; width: 300px; display: flex; flex-direction: column; gap: 6px;
+  padding: 14px 16px; background: var(--paper); border: 2px solid var(--ink); border-radius: 12px; box-shadow: var(--shadow-sm);
+  font-size: 13px; line-height: 20px; cursor: auto;
+}
+.yn-info p { margin: 0; }
+
+/* ---- Layouts ---- */
+
+/* Stacked layout (see network.css): the panel opens below, so the globe stays put. */
+@container yn-main (max-width: 967.98px) {
+  .yn-globe.is-open { transform: none; }
+  .yn-info { right: auto; left: 0; bottom: calc(100% + 12px); }
+}
+
+/* Side by side with the panel open, the globe has slid left: the help would leave the screen, so open it to the right. */
+@container yn-main (min-width: 968px) {
+  @container yn-globe (min-width: 640px) {
+    .yn-globe.is-open .yn-info { right: auto; left: calc(100% + 16px); }
+  }
+}
+
+/* Below its full 640px the globe leaves no room for the stacked buttons in its corner: put them in a smaller row underneath. */
+@container yn-globe (max-width: 639px) {
+  .yn-globe { margin-bottom: 56px; }
+  .yn-zoom { left: 50%; bottom: -56px; transform: translateX(-50%); flex-direction: row; align-items: center; }
+  .yn-zoom button { width: 40px; height: 40px; }
+  .yn-zoom .yn-info-btn { margin: 0 0 0 8px; }
+  .yn-info {
+    left: 50%; right: auto; bottom: calc(100% + 12px); transform: translateX(-50%);
+    width: min(300px, calc(100cqw - 16px)); box-sizing: border-box;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .yn-globe, .yn-pin i { transition: none; }
+  .yn-pin i::after, .yn-flag, .yn-flag-cloth { animation: none; }
+}

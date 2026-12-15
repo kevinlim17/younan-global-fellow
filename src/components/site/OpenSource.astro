@@ -1,0 +1,59 @@
+---
+const projects = [
+  {
+    name: 'Natural Earth',
+    href: 'https://www.naturalearthdata.com',
+    use: 'Country borders and land on the globe (1:50m)',
+    license: 'Public domain',
+  },
+  {
+    name: 'world-atlas 2',
+    href: 'https://github.com/topojson/world-atlas',
+    use: 'TopoJSON copy of Natural Earth that the globe data was built from',
+    license: 'ISC',
+  },
+  {
+    name: 'NanumSquare Neo',
+    href: 'https://hangeul.naver.com/font',
+    use: 'Typeface (Naver)',
+    license: 'SIL Open Font License 1.1',
+  },
+  {
+    name: 'country-flag-icons',
+    href: 'https://gitlab.com/catamphetamine/country-flag-icons',
+    use: 'Country flags on the globe and in the panel',
+    license: 'MIT',
+  },
+  {
+    name: 'React',
+    href: 'https://react.dev',
+    use: 'Runs the globe and the Soople System components (header button, chips, tags)',
+    license: 'MIT',
+  },
+  { name: 'Astro', href: 'https://astro.build', use: 'Builds the site', license: 'MIT' },
+];
+---
+
+<details class="yn-oss">
+  <summary class="so-btn">Open source &amp; data</summary>
+  <div class="yn-oss-pop">
+    <p class="yn-oss-title">Open source &amp; data used on this page</p>
+    <p class="yn-oss-thanks">Thanks to the people who make these freely available.</p>
+    <table>
+      <thead>
+        <tr><th scope="col">Project</th><th scope="col">Used for</th><th scope="col">License</th></tr>
+      </thead>
+      <tbody>
+        {
+          projects.map(({ name, href, use, license }) => (
+            <tr>
+              <th scope="row"><a href={href} target="_blank" rel="noopener">{name}</a></th>
+              <td>{use}</td>
+              <td>{license}</td>
+            </tr>
+          ))
+        }
+      </tbody>
+    </table>
+  </div>
+</details>

@@ -1,0 +1,36 @@
+/* Shared colours, spacing and text styles. design/soople.css reads some of these names too (--ink, --paper, --sky, …), with the same values as fallback. */
+:root {
+  --ink: #020024;
+  --ink-muted: #5c5b6b;
+  --hairline: #02002433;
+  --paper: #faf9f6;
+  --glow: #fcf5af;
+  --sky: #c1dbf6;
+  --sky-soft: #e3eefa;
+  --slate-deep: #4f5b69;
+  --shadow-sm: 3px 4px 2px 0 var(--glow);
+  --shadow-lg: 6px 8px 4px 0 var(--glow);
+
+  /* Main and footer start at --inset, the inner content edge of the boxed header:
+     --gutter (outside the box) + 3px border + --box-pad (inside it). */
+  --page-width: 1376px;
+  --gutter: 32px;
+  --box-pad: 32px;
+  --inset: calc(var(--gutter) + 3px + var(--box-pad));
+  --title-gap: 56px;
+}
+@media (max-width: 560px) {
+  :root { --gutter: 16px; --box-pad: 20px; --title-gap: 44px; }
+}
+
+body { margin: 0; background: var(--paper); }
+a { color: var(--ink); }
+a:hover { color: var(--slate-deep); }
+
+.yn-page {
+  min-height: 100vh; background: var(--paper); color: var(--ink);
+  font-family: 'NanumSquare Neo', NanumSquareNeo, 'Apple SD Gothic Neo', system-ui, sans-serif;
+}
+
+.yn-muted { color: var(--ink-muted); }
+.yn-label { margin: 0; font-size: 12px; line-height: 18px; font-weight: 700; color: var(--ink-muted); }

@@ -1,0 +1,24 @@
+---
+import '@fortawesome/fontawesome-svg-core/styles.css';
+import { config } from '@fortawesome/fontawesome-svg-core';
+import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+
+config.autoAddCss = false; // the stylesheet is imported above; icons are rendered at build time
+
+const people = [
+  { role: 'Founder / Product Manager', name: 'Sohee Yang', email: 'official@younanmovement.org' },
+  { role: 'Developer', name: 'Seung-hyeon Lim', email: 'kevinlim17@icloud.com' },
+];
+---
+
+<ul class="yn-credits">
+  {
+    people.map(({ role, name, email }) => (
+      <li>
+        <span class="yn-muted">{role}:</span> <b>{name}</b>{' '}
+        <a href={`mailto:${email}`}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /><span>{email}</span></a>
+      </li>
+    ))
+  }
+</ul>

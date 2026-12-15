@@ -1,0 +1,36 @@
+/* Boxed site header (design board "01 · Site header"). */
+.yn-header-wrap { max-width: var(--page-width); margin: 0 auto; box-sizing: border-box; padding: 24px var(--gutter) 0; }
+.yn-header {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 32px;
+  box-sizing: border-box; padding: 14px var(--box-pad);
+  border: 3px solid var(--ink); border-radius: 24px; box-shadow: var(--shadow-lg);
+}
+
+.yn-brand { display: flex; align-items: center; gap: 12px; color: var(--ink); text-decoration: none; }
+.yn-brand img { display: block; width: auto; height: 38px; }
+
+.yn-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; line-height: 20px; font-weight: 700; }
+.yn-nav a { padding: 2px; text-decoration: none; }
+.yn-nav a[aria-current='page'] { background: linear-gradient(transparent 58%, var(--glow) 58%); }
+
+/* "About YOUNAN" submenu */
+.yn-menu { position: relative; }
+.yn-menu-btn {
+  display: inline-flex; align-items: center; gap: 6px; padding: 2px;
+  border: 0; background: none; color: var(--ink); font: inherit; cursor: pointer;
+}
+.yn-menu-btn:hover { color: var(--slate-deep); }
+.yn-menu-btn svg { transition: transform 0.15s ease; }
+.yn-menu-btn[aria-expanded='true'] svg { transform: rotate(180deg); }
+
+/* The transparent top padding bridges the gap, so the mouse can travel to the list without closing it. */
+.yn-submenu { display: none; position: absolute; left: -12px; top: 100%; z-index: 600; margin: 0; padding: 10px 0 0; list-style: none; }
+.yn-menu-btn[aria-expanded='true'] + .yn-submenu { display: block; }
+.yn-submenu li { background: var(--paper); border: solid var(--ink); border-width: 0 2px; }
+.yn-submenu li:first-child { border-top-width: 2px; border-radius: 12px 12px 0 0; }
+.yn-submenu li:last-child { border-bottom-width: 2px; border-radius: 0 0 12px 12px; box-shadow: var(--shadow-sm); }
+.yn-submenu li + li { border-top: 1px solid var(--hairline); }
+.yn-submenu a { display: block; padding: 12px 16px; border-radius: 10px; white-space: nowrap; }
+.yn-submenu a:hover { background: var(--sky-soft); color: var(--ink); }
+
+.yn-menu-btn:focus-visible, .yn-nav a:focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }

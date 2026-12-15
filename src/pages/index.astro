@@ -1,113 +1,31 @@
 ---
-// "Our network — globe page", ported from the design board (Main.dc.html).
-import '../fonts.css';
+import '../styles/fonts.css';
 import '../design/soople.css';
-import '../network.css';
-import { Mark } from '../design/index.tsx';
-import Network from '../components/Network.tsx';
-import logo from '../assets/younan-logo.png';
+import '../styles/base.css';
 import favicon from '../assets/favicon.svg';
-import '@fortawesome/fontawesome-svg-core/styles.css';
-import { config } from '@fortawesome/fontawesome-svg-core';
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
-import * as FLAGS from 'country-flag-icons/string/3x2';
-import ORGS from '../../data/organizations.json';
-
-config.autoAddCss = false; // the stylesheet is imported above; rendered on the server, no runtime CSS injection
-
-// Only the flags the data needs, as data URIs, so a new country in the JSON gets its flag without a code change.
-const svgs: Record<string, string> = { ...FLAGS };
-const flags: Record<string, string> = {};
-for (const { country: { code } } of ORGS) if (code && svgs[code]) flags[code] = `data:image/svg+xml,${encodeURIComponent(svgs[code])}`;
-
-const credits = [
-  { role: 'Founder / Product Manager', name: 'Sohee Yang', email: 'official@younanmovement.org' },
-  { role: 'Developer', name: 'Seung-hyeon Lim', email: 'kevinlim17@icloud.com' }
-];
+import Network from '../components/network/Network.tsx';
+import SiteFooter from '../components/site/SiteFooter.astro';
+import SiteHeader from '../components/site/SiteHeader.astro';
+import { flags } from '../globe/flags.ts';
 ---
+
 <!doctype html>
 <html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<link rel="icon" type="image/svg+xml" href={favicon.src}>
-<title>Asia’s NextGen Democracy Movements &amp; Initiatives</title>
-<meta name="description" content="Youth-led organizations working for democracy and political participation across Asia.">
-</head>
-<body>
-<div style="min-height: 100vh; background: #faf9f6; color: #020024; font-family: 'NanumSquare Neo', NanumSquareNeo, 'Apple SD Gothic Neo', system-ui, sans-serif;">
-<div class="yn-header-wrap">
-<header class="yn-header">
-<a href={import.meta.env.BASE_URL} style="display: flex; align-items: center; gap: 12px; text-decoration: none; color: #020024;">
-<Mark size={44} decorative />
-<img src={logo.src} alt="YOUNAN Movement" style="display: block; height: 38px; width: auto;">
-</a>
-<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;">
-<div class="yn-nav" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; line-height: 20px; font-weight: 700;">
-<div class="yn-menu">
-<button type="button" class="yn-menu-btn" aria-expanded="false" aria-controls="yn-about-menu">About YOUNAN<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
-<ul id="yn-about-menu" class="yn-submenu">
-<li><a href="https://www.younanmovement.org">Official Page</a></li>
-<li><a href="https://younanfellows26.org">Fellowship Program</a></li>
-</ul>
-</div>
-<a href={import.meta.env.BASE_URL} aria-current="page">Mapping</a>
-<a href="#">Program</a>
-<a href="#">Get involved</a>
-</div>
-</nav>
-</header>
-</div>
-<Network client:load flags={flags} />
-<footer class="yn-footer" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #02002433; font-size: 14px; line-height: 22px;">
-<div style="display: flex; flex-direction: column; gap: 8px;">
-<p class="yn-footer-title"><b>Asia’s NextGen Democracy Movements &amp;&nbsp;Initiatives</b></p>
-<ul class="yn-credits">
-{credits.map((c) => (
-<li><span style="color: #5c5b6b;">{c.role}:</span> <b>{c.name}</b> <a href={`mailto:${c.email}`}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /><span>{c.email}</span></a></li>
-))}
-</ul>
-</div>
-<details class="yn-oss">
-<summary class="so-btn">Open source &amp; data</summary>
-<div class="yn-oss-pop">
-<p style="margin: 0 0 4px; font-size: 16px; line-height: 24px; font-weight: 800;">Open source &amp; data used on this page</p>
-<p style="margin: 0 0 12px; color: #5c5b6b;">Thanks to the people who make these freely available.</p>
-<table class="t" style="font-size: 14px; line-height: 22px;">
-<thead>
-<tr><th scope="col" style="width: 30%;">Project</th><th scope="col" style="width: 44%;">Used for</th><th scope="col" style="width: 26%;">License</th></tr>
-</thead>
-<tbody>
-<tr><th scope="row"><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a></th><td>Country borders and land on the globe (1:50m)</td><td>Public domain</td></tr>
-<tr><th scope="row"><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas 2</a></th><td>TopoJSON copy of Natural Earth that the globe data was built from</td><td>ISC</td></tr>
-<tr><th scope="row"><a href="https://hangeul.naver.com/font" target="_blank" rel="noopener">NanumSquare Neo</a></th><td>Typeface (Naver)</td><td>SIL Open Font License 1.1</td></tr>
-<tr><th scope="row"><a href="https://gitlab.com/catamphetamine/country-flag-icons" target="_blank" rel="noopener">country-flag-icons</a></th><td>Country flags on the globe and in the panel</td><td>MIT</td></tr>
-<tr><th scope="row"><a href="https://react.dev" target="_blank" rel="noopener">React</a></th><td>Runs the globe and the Soople System components (header button, chips, tags)</td><td>MIT</td></tr>
-<tr><th scope="row"><a href="https://astro.build" target="_blank" rel="noopener">Astro</a></th><td>Builds the site</td><td>MIT</td></tr>
-</tbody>
-</table>
-</div>
-</details>
-</footer>
-</div>
-<script>
-// "About YOUNAN" submenu: opens on mouse hover, and on click/tap or Enter/Space for touch and keyboard.
-const menu = document.querySelector<HTMLElement>('.yn-menu')!;
-const btn = menu.querySelector<HTMLButtonElement>('.yn-menu-btn')!;
-const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
-const setOpen = (open: boolean) => btn.setAttribute('aria-expanded', String(open));
-let hovering = false; // a click while the mouse already holds the menu open must not close it
-menu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; setOpen(true); } });
-menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; setOpen(false); } });
-btn.addEventListener('click', (e) => setOpen(hovering && e.detail > 0 ? true : !isOpen()));
-menu.addEventListener('focusout', (e) => { if (!hovering && e.relatedTarget && !menu.contains(e.relatedTarget as Node)) setOpen(false); });
-document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target as Node)) setOpen(false); });
-document.addEventListener('keydown', (e) => {
-  if (e.key !== 'Escape' || !isOpen()) return;
-  if (menu.contains(document.activeElement)) btn.focus();
-  setOpen(false);
-});
-</script>
-</body>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={favicon.src} />
+    <title>Asia’s NextGen Democracy Movements &amp; Initiatives</title>
+    <meta
+      name="description"
+      content="Youth-led organizations working for democracy and political participation across Asia."
+    />
+  </head>
+  <body>
+    <div class="yn-page">
+      <SiteHeader />
+      <Network client:load flags={flags} />
+      <SiteFooter />
+    </div>
+  </body>
 </html>

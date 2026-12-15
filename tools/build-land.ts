@@ -1,13 +1,13 @@
-// Regenerates the land dots in src/components/geo.ts from Natural Earth 1:50m (via world-atlas).
+// Regenerates the land dots in src/globe/geo.ts from Natural Earth 1:50m (via world-atlas).
 // Rows of equal-area spacing, `step` degrees apart; one bit per grid point, set when the point is on land.
-// The decoder is buildDots() in src/components/Network.tsx: keep the grid formula below in step with it.
+// The decoder is buildDots() in src/globe/land.ts: keep the grid formula below in step with it.
 // Run: node tools/build-land.ts [step]     (default 1.8; smaller = denser)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { feature } from 'topojson-client';
 import { geoContains } from 'd3-geo';
 import type { Topology, GeometryCollection } from 'topojson-specification';
 
-const FILE = 'src/components/geo.ts';
+const FILE = 'src/globe/geo.ts';
 const step = Number(process.argv[2] ?? 1.8);
 if (!(step >= 0.5 && step <= 5)) throw new Error(`step must be between 0.5 and 5, got ${process.argv[2]}`);
 

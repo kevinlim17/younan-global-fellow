@@ -1,0 +1,60 @@
+---
+const links = [
+  { label: 'Official Page', href: 'https://www.younanmovement.org' },
+  { label: 'Fellowship Program', href: 'https://younanfellows26.org' },
+];
+---
+
+<div class="yn-menu">
+  <button type="button" class="yn-menu-btn" aria-expanded="false" aria-controls="yn-about-menu">
+    About YOUNAN
+    <svg
+      width="12"
+      height="12"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="3"
+      stroke-linecap="round"
+      stroke-linejoin="round"
+      aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg>
+  </button>
+  <ul id="yn-about-menu" class="yn-submenu">
+    {links.map(({ label, href }) => <li><a href={href}>{label}</a></li>)}
+  </ul>
+</div>
+
+<script>
+  // Opens on mouse hover, and on click/tap or Enter/Space for touch and keyboard.
+  const menu = document.querySelector<HTMLElement>('.yn-menu')!;
+  const button = menu.querySelector<HTMLButtonElement>('.yn-menu-btn')!;
+  const isOpen = () => button.getAttribute('aria-expanded') === 'true';
+  const setOpen = (open: boolean) => button.setAttribute('aria-expanded', String(open));
+
+  let isHovering = false;
+  function onHover(event: PointerEvent, hovering: boolean) {
+    if (event.pointerType !== 'mouse') return;
+    isHovering = hovering;
+    setOpen(hovering);
+  }
+  menu.addEventListener('pointerenter', (event) => onHover(event, true));
+  menu.addEventListener('pointerleave', (event) => onHover(event, false));
+
+  button.addEventListener('click', (event) => {
+    const isMouseClick = isHovering && event.detail > 0; // the mouse already holds the menu open: don't close it
+    setOpen(isMouseClick || !isOpen());
+  });
+
+  menu.addEventListener('focusout', (event) => {
+    const next = event.relatedTarget as Node | null;
+    if (!isHovering && next && !menu.contains(next)) setOpen(false);
+  });
+  document.addEventListener('pointerdown', (event) => {
+    if (!menu.contains(event.target as Node)) setOpen(false);
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key !== 'Escape' || !isOpen()) return;
+    if (menu.contains(document.activeElement)) button.focus();
+    setOpen(false);
+  });
+</script>

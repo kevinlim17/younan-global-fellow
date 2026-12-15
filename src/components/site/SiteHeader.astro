@@ -1,0 +1,23 @@
+---
+import logo from '../../assets/younan-logo.png';
+import { Mark } from '../../design/index.tsx';
+import AboutMenu from './AboutMenu.astro';
+import '../../styles/header.css';
+
+const home = import.meta.env.BASE_URL;
+---
+
+<div class="yn-header-wrap">
+  <header class="yn-header">
+    <a class="yn-brand" href={home}>
+      <Mark size={44} decorative />
+      <img src={logo.src} alt="YOUNAN Movement" />
+    </a>
+    <nav class="yn-nav" aria-label="Main">
+      <AboutMenu />
+      <a href={home} aria-current="page">Mapping</a>
+      <a href="#">Program</a>
+      <a href="#">Get involved</a>
+    </nav>
+  </header>
+</div>

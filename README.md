@@ -20,13 +20,17 @@ Node 22.18+ (runs `tools/check-base.ts` with Node's built-in TypeScript support)
 
 | Path | What |
 |---|---|
-| `src/pages/index.astro` | Page shell: header, footer, styles |
-| `src/components/Network.tsx` | Intro, globe, pins and panel (React island) |
-| `src/components/geo.ts` | Natural Earth land dots and borders (generated, do not edit) |
+| `src/pages/index.astro` | The page: puts the pieces below together |
+| `src/components/site/` | Header with the About menu, footer with credits and open-source list (Astro, static) |
+| `src/components/network/` | The interactive part (React). `Network.tsx` holds which place is open; `Globe.tsx` turns, zooms and draws; `Panel.tsx` shows the organizations |
+| `src/globe/` | Everything behind the globe that isn't UI: places and pin positions, projection, motion, drawing |
+| `src/globe/geo.ts` | Natural Earth land dots and borders (generated, do not edit) |
+| `src/styles/` | One stylesheet per part; shared colours and spacing in `base.css` |
 | `src/design/` | Soople System components and CSS |
-| `src/assets/` | NanumSquare Neo fonts, logo |
+| `src/assets/` | NanumSquare Neo fonts, logo, favicon |
 | `data/organizations.json` | The organizations shown on the globe |
 | `tools/check-base.ts` | Subpath URL check |
+| `tools/build-land.ts` | Regenerates the land dots in `geo.ts` |
 
 ## Updating the organizations
 
@@ -37,9 +41,9 @@ python3 scripts/build_organizations.py   # data/raw/organizations.csv → data/o
 ```
 
 Commit the regenerated JSON; CI does not run Python.
-A new country needs a pin position: add it to `PLACE_POS` in `src/components/Network.tsx`
+A new country needs a pin position: add it to `PLACE_POS` in `src/globe/places.ts`
 (the build warns `No globe position for …` and skips that country until you do).
-A country also needs borders in `src/components/geo.ts` to light up on hover.
+A country also needs borders in `src/globe/geo.ts` to light up on hover.
 
 ## Deploy (GitHub Pages)
 

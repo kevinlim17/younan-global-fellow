@@ -1,0 +1,21 @@
+.yn-intro { display: flex; flex-direction: column; gap: 20px; flex: 1 1 360px; min-width: 0; transition: opacity 0.3s ease; }
+/* With a place open the globe slides over the intro. */
+.yn-intro.is-open { opacity: 0; pointer-events: none; }
+
+.yn-title { margin: 0; font-size: clamp(36px, 11cqw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -1px; text-wrap: balance; }
+.yn-lede { max-width: 460px; margin: 0; font-size: 16px; line-height: 28px; text-wrap: pretty; }
+.yn-scopes { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.yn-legend { display: flex; flex-wrap: wrap; gap: 8px 24px; font-size: 14px; line-height: 20px; font-weight: 700; }
+.yn-legend span { display: flex; align-items: center; gap: 8px; }
+.yn-legend i { width: 14px; height: 14px; box-sizing: border-box; border: 2px solid var(--ink); border-radius: 50%; }
+.yn-legend .is-org { background: var(--glow); }
+.yn-legend .is-place { background: var(--sky); }
+
+@container yn-main (max-width: 967.98px) {
+  .yn-intro.is-open { opacity: 1; pointer-events: auto; }
+  .yn-lede { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .yn-intro { transition: none; }
+}
