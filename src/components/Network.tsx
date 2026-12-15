@@ -468,7 +468,7 @@ export default class Network extends Component<Props, State> {
       <main className="yn-main" style={{ maxWidth: 1376, margin: '0 auto', boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 48 }}>
         <section className={'yn-intro' + (place ? ' is-open' : '')} style={{ flex: '1 1 360px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
           <h1 className="yn-title">Asia’s NextGen Democracy Movements &amp;&nbsp;Initiatives</h1>
-          <p className="yn-lede" style={{ margin: 0, fontSize: 16, lineHeight: '28px', textWrap: 'pretty' }}>Youth-led organizations working for democracy and political participation across Asia. Turn the globe, hover a country to light up its borders, and click it to meet its organizations.</p>
+          <p className="yn-lede" style={{ margin: 0, fontSize: 16, lineHeight: '28px', textWrap: 'pretty' }}>Youth-led organizations working for democracy and political participation across Asia.<br />Turn the globe, hover a country to light up its borders, and click it to meet its organizations.</p>
           <div role="group" aria-label="Filter by scope" style={{ display: 'flex', flexWrap: 'wrap', gap: 8 }}>
             {SCOPES.filter(([k]) => counts[k]).map(([k, label]) => (
               <Chip key={k} active={scope === k} count={counts[k]} onClick={() => this.setState({ scope: k, hover: null })}>{label}</Chip>
