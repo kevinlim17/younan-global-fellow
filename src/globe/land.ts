@@ -1,18 +1,19 @@
 import GEO from './geo.ts';
+import type { DotGrid } from './geo.ts';
 import { RAD, toSpherePoint } from './math.ts';
-import type { Border, LatLon, SpherePoint } from './types.ts';
+import type { Border, DotLayer, LatLon, SpherePoint } from './types.ts';
 
 /**
- * Land dots, decoded from geo.ts: one bit per grid point, in rows of equal-area spacing.
+ * Decode a dot grid from geo.ts: one bit per point, in rows of equal-area spacing.
  * tools/build-land.ts writes the bits, so both must walk the grid the same way.
  */
-export function buildDots(): SpherePoint[] {
-  const bytes = atob(GEO.land);
+function decodeGrid(grid: DotGrid): SpherePoint[] {
+  const bytes = atob(grid.land);
   const dots: SpherePoint[] = [];
   let bit = 0;
-  for (let row = 0; row < GEO.rows; row++) {
-    const lat = GEO.lat0 + row * GEO.step;
-    const columns = Math.max(1, Math.round((360 * Math.cos(lat * RAD)) / GEO.step));
+  for (let row = 0; row < grid.rows; row++) {
+    const lat = grid.lat0 + row * grid.step;
+    const columns = Math.max(1, Math.round((360 * Math.cos(lat * RAD)) / grid.step));
     for (let column = 0; column < columns; column++, bit++) {
       const isLand = bytes.charCodeAt(bit >> 3) & (1 << (bit & 7));
       if (isLand) dots.push(toSpherePoint(lat, -180 + ((column + 0.5) * 360) / columns));
@@ -22,7 +23,13 @@ export function buildDots(): SpherePoint[] {
 }
 
 /** Dot size relative to the 1.8° grid the design was drawn for, so a denser grid doesn't merge into blobs. */
-export const DOT_SCALE = Math.sqrt(GEO.step / 1.8);
+const dotScale = (grid: DotGrid) => Math.sqrt(grid.step / 1.8);
+
+/** Land dots: Asia dense and strong, the other continents faint behind it. */
+export const buildDotLayers = (): DotLayer[] => [
+  { points: decodeGrid(GEO.world), scale: dotScale(GEO.world), rimOpacity: 0.1, centreOpacity: 0.3 },
+  { points: decodeGrid(GEO.asia), scale: dotScale(GEO.asia), rimOpacity: 0.35, centreOpacity: 0.95 },
+];
 
 function toBorder(rings: number[][]): Border {
   const points: SpherePoint[][] = [];

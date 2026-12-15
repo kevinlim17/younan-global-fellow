@@ -1,6 +1,6 @@
-import { BORDERS, DOT_SCALE } from './land.ts';
+import { BORDERS } from './land.ts';
 import { greatCircle, toSpherePoint } from './math.ts';
-import type { Arc, ShownPlace, SpherePoint, View } from './types.ts';
+import type { Arc, DotLayer, ShownPlace, SpherePoint, View } from './types.ts';
 
 const INK = '#020024';
 const GLOW = '#fcf5af';
@@ -8,7 +8,7 @@ const FULL_CIRCLE = 2 * Math.PI;
 
 interface Scene {
   view: View;
-  dots: SpherePoint[];
+  dotLayers: DotLayer[];
   places: ShownPlace[];
   /** Keys of the places to light up. */
   lit: (string | null)[];
@@ -43,7 +43,8 @@ export function drawGlobe(canvas: HTMLCanvasElement, scene: Scene) {
   const litCodes = codesOf(scene.places.filter((place) => scene.lit.includes(place.key)));
 
   fillCountries(ctx, project, litCodes);
-  drawDots(ctx, project, scene.dots, Math.max(1, size / 360) * Math.sqrt(scene.view.zoom) * DOT_SCALE);
+  const dotRadius = Math.max(1, size / 360) * Math.sqrt(scene.view.zoom);
+  for (const layer of scene.dotLayers) drawDots(ctx, project, layer, dotRadius * layer.scale);
   strokeBorders(ctx, project, codesOf(scene.places), litCodes);
   drawArcs(ctx, project, scene.arcs, scene.dashOffset);
   ctx.restore();
@@ -87,12 +88,12 @@ function fillCountries(ctx: CanvasRenderingContext2D, project: Project, codes: S
 }
 
 /** Land dots, smaller and fainter towards the rim. */
-function drawDots(ctx: CanvasRenderingContext2D, project: Project, dots: SpherePoint[], radius: number) {
+function drawDots(ctx: CanvasRenderingContext2D, project: Project, { points, rimOpacity, centreOpacity }: DotLayer, radius: number) {
   ctx.fillStyle = INK;
-  for (const dot of dots) {
-    const { x, y, depth } = project(dot);
+  for (const point of points) {
+    const { x, y, depth } = project(point);
     if (depth <= 0) continue;
-    ctx.globalAlpha = 0.22 + 0.55 * depth;
+    ctx.globalAlpha = rimOpacity + (centreOpacity - rimOpacity) * depth;
     ctx.beginPath();
     ctx.arc(x, y, radius * (0.55 + 0.45 * depth), 0, FULL_CIRCLE);
     ctx.fill();

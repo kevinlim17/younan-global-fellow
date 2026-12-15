@@ -1,12 +1,12 @@
 import { Component, createRef } from 'react';
 import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { drawGlobe } from '../../globe/draw.ts';
-import { buildDots } from '../../globe/land.ts';
+import { buildDotLayers } from '../../globe/land.ts';
 import { centreOf, greatCircle } from '../../globe/math.ts';
 import { GlobeMotion } from '../../globe/motion.ts';
 import { arcsTo } from '../../globe/places.ts';
 import { placeAt, projectToDisc } from '../../globe/projection.ts';
-import type { Arc, Org, ShownPlace, SpherePoint, View } from '../../globe/types.ts';
+import type { Arc, DotLayer, Org, ShownPlace, View } from '../../globe/types.ts';
 import BaseMarker from './BaseMarker.tsx';
 import Pin from './Pin.tsx';
 import PinTip from './PinTip.tsx';
@@ -48,7 +48,7 @@ export default class Globe extends Component<Props, State> {
   private motion = new GlobeMotion(this.props.tilt ?? 18);
   private globe = createRef<HTMLDivElement>();
   private canvas = createRef<HTMLCanvasElement>();
-  private dots: SpherePoint[] = [];
+  private dotLayers: DotLayer[] = [];
   private drag: Drag | null = null;
   private justDragged = false;
   private reducedMotion = false;
@@ -77,7 +77,7 @@ export default class Globe extends Component<Props, State> {
   // ---- Animation ----
 
   componentDidMount() {
-    this.dots = buildDots();
+    this.dotLayers = buildDotLayers();
     this.reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     // React's own wheel listener is passive, so it could not stop the page from zooming.
     this.globe.current?.addEventListener('wheel', this.onWheel, { passive: false });
@@ -107,7 +107,7 @@ export default class Globe extends Component<Props, State> {
     if (!this.canvas.current) return;
     drawGlobe(this.canvas.current, {
       view: this.motion.view,
-      dots: this.dots,
+      dotLayers: this.dotLayers,
       places: this.props.places,
       lit: [this.state.hoverKey, this.props.openPlace?.key ?? null],
       arcs: this.visibleArcs(),

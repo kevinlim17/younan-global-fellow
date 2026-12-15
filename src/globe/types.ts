@@ -8,6 +8,14 @@ export type LatLon = [number, number];
 /** A point on the sphere as [sin φ, cos φ, λ] (λ in radians), ready for projection. */
 export type SpherePoint = [number, number, number];
 
+/** Land dots drawn alike. Opacity runs from the rim of the globe to its centre. */
+export interface DotLayer {
+  points: SpherePoint[];
+  scale: number;
+  rimOpacity: number;
+  centreOpacity: number;
+}
+
 export interface Border {
   /** Flat [lon, lat, lon, lat, …] rings in degrees, for hit tests. */
   rings: number[][];

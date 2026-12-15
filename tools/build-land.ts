@@ -1,31 +1,72 @@
 // Regenerates the land dots in src/globe/geo.ts from Natural Earth 1:50m (via world-atlas).
+// Two grids: Asia, denser because the network is there, and the rest of the world.
 // Rows of equal-area spacing, `step` degrees apart; one bit per grid point, set when the point is on land.
-// The decoder is buildDots() in src/globe/land.ts: keep the grid formula below in step with it.
-// Run: node tools/build-land.ts [step]     (default 1.8; smaller = denser)
+// The decoder is decodeGrid() in src/globe/land.ts: keep the grid formula below in step with it.
+// Run: npm run build:land -- [world step] [Asia step]     (defaults 1.4 and 0.95; smaller = denser)
 import { readFileSync, writeFileSync } from 'node:fs';
 import { feature } from 'topojson-client';
-import { geoContains } from 'd3-geo';
+import { geoBounds, geoContains } from 'd3-geo';
 import type { Topology, GeometryCollection } from 'topojson-specification';
+import type { DotGrid } from '../src/globe/geo.ts';
 
 const FILE = 'src/globe/geo.ts';
-const step = Number(process.argv[2] ?? 1.8);
-if (!(step >= 0.5 && step <= 5)) throw new Error(`step must be between 0.5 and 5, got ${process.argv[2]}`);
 
-const topo = JSON.parse(readFileSync('node_modules/world-atlas/land-50m.json', 'utf8')) as Topology<{ land: GeometryCollection }>;
-const land = feature(topo, topo.objects.land);
+// Names as in world-atlas. Russia counts as Europe.
+const ASIA = new Set([
+  // East
+  'China', 'Hong Kong', 'Japan', 'Macao', 'Mongolia', 'North Korea', 'South Korea', 'Taiwan',
+  // Southeast
+  'Brunei', 'Cambodia', 'Indonesia', 'Laos', 'Malaysia', 'Myanmar', 'Philippines', 'Singapore', 'Thailand', 'Timor-Leste', 'Vietnam',
+  // South
+  'Afghanistan', 'Bangladesh', 'Bhutan', 'India', 'Iran', 'Maldives', 'Nepal', 'Pakistan', 'Siachen Glacier', 'Sri Lanka',
+  // Central
+  'Kazakhstan', 'Kyrgyzstan', 'Tajikistan', 'Turkmenistan', 'Uzbekistan',
+  // West
+  'Armenia', 'Azerbaijan', 'Bahrain', 'Cyprus', 'Georgia', 'Iraq', 'Israel', 'Jordan', 'Kuwait', 'Lebanon', 'N. Cyprus', 'Oman',
+  'Palestine', 'Qatar', 'Saudi Arabia', 'Syria', 'Turkey', 'United Arab Emirates', 'Yemen',
+]);
 
-const D = Math.PI / 180, lat0 = -84, rows = Math.floor((84 - lat0) / step + 1e-9) + 1;
-const bits: number[] = [];
-for (let i = 0; i < rows; i++) {
-  const lat = lat0 + i * step, n = Math.max(1, Math.round(360 * Math.cos(lat * D) / step));
-  for (let k = 0; k < n; k++) bits.push(geoContains(land, [-180 + (k + 0.5) * 360 / n, lat]) ? 1 : 0);
+const topo = JSON.parse(readFileSync('node_modules/world-atlas/countries-50m.json', 'utf8')) as Topology<{
+  countries: GeometryCollection<{ name: string }>;
+}>;
+const countries = feature(topo, topo.objects.countries).features.map((country) => ({
+  country,
+  isAsia: ASIA.has(country.properties.name),
+  bounds: geoBounds(country),
+}));
+for (const name of ASIA) {
+  if (!countries.some(({ country }) => country.properties.name === name)) throw new Error(`"${name}" is not in world-atlas`);
 }
-const bytes = new Uint8Array(Math.ceil(bits.length / 8));
-bits.forEach((b, i) => { if (b) bytes[i >> 3] |= 1 << (i & 7); });
-const b64 = Buffer.from(bytes).toString('base64');
 
-const src = readFileSync(FILE, 'utf8');
-const head = /"step":[\d.]+,"lat0":-?[\d.]+,"rows":\d+,"land":"[^"]*"/;
-if (!head.test(src)) throw new Error(`land fields not found in ${FILE}`);
-writeFileSync(FILE, src.replace(head, `"step":${step},"lat0":${lat0},"rows":${rows},"land":"${b64}"`));
-console.log(`${FILE}: step ${step}°, ${rows} rows, ${bits.filter(Boolean).length} land dots of ${bits.length} points`);
+function countryAt(lat: number, lon: number) {
+  return countries.find(({ country, bounds: [[west, south], [east, north]] }) => {
+    const crossesDateLine = west > east;
+    const isNear = lat >= south && lat <= north && (crossesDateLine || (lon >= west && lon <= east));
+    return isNear && geoContains(country, [lon, lat]);
+  });
+}
+
+function buildGrid(step: number, minLat: number, maxLat: number, isAsia: boolean): DotGrid {
+  if (!(step >= 0.5 && step <= 5)) throw new Error(`step must be between 0.5 and 5, got ${step}`);
+  const rows = Math.floor((maxLat - minLat) / step + 1e-9) + 1;
+  const bits: boolean[] = [];
+  for (let row = 0; row < rows; row++) {
+    const lat = minLat + row * step;
+    const columns = Math.max(1, Math.round((360 * Math.cos((lat * Math.PI) / 180)) / step));
+    for (let column = 0; column < columns; column++) {
+      bits.push(countryAt(lat, -180 + ((column + 0.5) * 360) / columns)?.isAsia === isAsia);
+    }
+  }
+  const bytes = new Uint8Array(Math.ceil(bits.length / 8));
+  bits.forEach((bit, i) => { if (bit) bytes[i >> 3] |= 1 << (i & 7); });
+  console.log(`${isAsia ? 'Asia' : 'World'}: step ${step}°, ${rows} rows, ${bits.filter(Boolean).length} land dots`);
+  return { step, lat0: minLat, rows, land: Buffer.from(bytes).toString('base64') };
+}
+
+const world = buildGrid(Number(process.argv[2] ?? 1.4), -84, 84, false);
+const asia = buildGrid(Number(process.argv[3] ?? 0.95), -12, 56, true);
+
+const source = readFileSync(FILE, 'utf8');
+const grids = /"world":\{[^}]*\},"asia":\{[^}]*\}/;
+if (!grids.test(source)) throw new Error(`dot grids not found in ${FILE}`);
+writeFileSync(FILE, source.replace(grids, `"world":${JSON.stringify(world)},"asia":${JSON.stringify(asia)}`));
