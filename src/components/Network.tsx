@@ -461,7 +461,7 @@ export default class Network extends Component<Props, State> {
     const globeCls = 'yn-globe' + (dragging ? ' is-drag' : hover ? ' is-over' : '') + (place ? ' is-open' : '');
 
     return (
-      <main className="yn-main" style={{ maxWidth: 1376, margin: '0 auto', boxSizing: 'border-box', padding: '8px 32px 72px', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 48 }}>
+      <main className="yn-main" style={{ maxWidth: 1376, margin: '0 auto', boxSizing: 'border-box', display: 'flex', flexWrap: 'wrap', alignItems: 'center', gap: 48 }}>
         <section className={'yn-intro' + (place ? ' is-open' : '')} style={{ flex: '1 1 360px', minWidth: 0, display: 'flex', flexDirection: 'column', gap: 20 }}>
           <p style={{ margin: 0, fontSize: 32, lineHeight: '41.6px', fontWeight: 300 }}>Global Collaboratives with Younan,</p>
           <h1 style={{ margin: '-12px 0 0', fontSize: 56, lineHeight: '60px', fontWeight: 900, letterSpacing: -1 }}>Our network</h1>

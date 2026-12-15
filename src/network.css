@@ -1,6 +1,12 @@
 /* Page styles, ported from the design board "Our network — globe page" (Main.dc.html). */
 body{margin:0;background:#faf9f6}
 a{color:#020024}a:hover{color:#4f5b69}
+/* Boxed site header (design board "01 · Site header"). Main and footer start at --inset, the header's inner content edge:
+   --gutter (outside the box) + 3px border + --box-pad (inside it). */
+:root{--gutter:32px;--box-pad:32px;--inset:calc(var(--gutter) + 3px + var(--box-pad));--title-gap:56px}
+@media (max-width:560px){:root{--gutter:16px;--box-pad:20px;--title-gap:44px}}
+.yn-header-wrap{max-width:1376px;margin:0 auto;box-sizing:border-box;padding:24px var(--gutter) 0}
+.yn-header{box-sizing:border-box;padding:24px var(--box-pad);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px 32px;border:3px solid #020024;border-radius:24px;box-shadow:6px 8px 4px 0 #fcf5af}
 .yn-nav a{text-decoration:none;padding:2px 2px}
 .yn-nav a[aria-current="page"]{background:linear-gradient(transparent 58%,#fcf5af 58%)}
 /* "About YOUNAN" submenu. The list's transparent top padding bridges the gap, so the mouse can travel to it without closing it. */
@@ -40,13 +46,13 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-zoom .yn-info-btn{margin-top:8px;background:#faf9f6}.yn-zoom .yn-info-btn[aria-expanded="true"]{background:#4f5b69;color:#faf9f6}
 .yn-info{position:absolute;right:calc(100% + 16px);bottom:0;width:300px;display:flex;flex-direction:column;gap:6px;padding:14px 16px;background:#faf9f6;border:2px solid #020024;border-radius:12px;box-shadow:3px 4px 2px 0 #fcf5af;font-size:13px;line-height:20px;cursor:auto}
 /* The popover is placed against the footer, not the button: the footer wraps on narrow screens and moves the button left. */
-.yn-footer{position:relative}.yn-oss{position:static}.yn-oss>summary{list-style:none}.yn-oss>summary::-webkit-details-marker{display:none}
-.yn-oss-pop{position:absolute;right:32px;bottom:calc(32px + 44px + 12px);width:min(680px,calc(100% - 64px));max-height:calc(100vh - 120px);overflow:auto;box-sizing:border-box;padding:20px;background:#faf9f6;border:3px solid #020024;border-radius:24px;box-shadow:6px 8px 4px 0 #fcf5af;z-index:500}
+.yn-footer{position:relative;padding:20px var(--inset) 32px}.yn-oss{position:static}.yn-oss>summary{list-style:none}.yn-oss>summary::-webkit-details-marker{display:none}
+.yn-oss-pop{position:absolute;right:var(--inset);bottom:calc(32px + 44px + 12px);width:min(680px,calc(100% - 2*var(--inset)));max-height:calc(100vh - 120px);overflow:auto;box-sizing:border-box;padding:20px;background:#faf9f6;border:3px solid #020024;border-radius:24px;box-shadow:6px 8px 4px 0 #fcf5af;z-index:500}
 .t{border-collapse:separate;border-spacing:0;overflow:clip;width:100%}.t th,.t td{padding:8px 10px;text-align:left;vertical-align:top;border-bottom:1px solid #02002433}.t thead th{border-bottom:2px solid #020024}.t tbody tr:last-child td,.t tbody tr:last-child th{border-bottom:0}
 .yn-panel dt{font-weight:700}.yn-panel dd{margin:0}
 /* Stacked layout: the globe drops under the intro once main's content box is narrower than intro 360 + gap 48 + globe 560.
    A container query on main matches that exactly (a viewport breakpoint missed 900–1030px, where the open panel pushed the globe off-screen). */
-.yn-main{container:yn-main/inline-size}
+.yn-main{container:yn-main/inline-size;padding:var(--title-gap) var(--inset) 72px}
 @container yn-main (max-width:967.98px){.yn-lede{max-width:none}.yn-info{right:auto;left:0;bottom:calc(100% + 12px)}.yn-globe.is-open{transform:none}.yn-intro.is-open{opacity:1;pointer-events:auto}.yn-globe-col{flex-direction:column;align-items:center}.yn-panel{position:static!important;width:100%!important;max-width:520px;margin-top:24px}}
 @media (prefers-reduced-motion:reduce){.yn-pin i::after{animation:none}.yn-globe,.yn-intro{transition:none}}
 /* With the panel open the globe slides left, so the info popover (normally left of the stacked buttons) would leave the screen: open it to their right. */
