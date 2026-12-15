@@ -3,7 +3,7 @@
 import '../fonts.css';
 import '../design/soople.css';
 import '../network.css';
-import { Mark, Button } from '../design/index.tsx';
+import { Mark } from '../design/index.tsx';
 import Network from '../components/Network.tsx';
 import logo from '../assets/younan-logo.png';
 import favicon from '../assets/favicon.svg';
@@ -37,12 +37,17 @@ const credits = [
 </a>
 <nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 12px 32px;">
 <div class="yn-nav" style="display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; line-height: 20px; font-weight: 700;">
-<a href="https://www.younanmovement.org">About</a>
-<a href={import.meta.env.BASE_URL} aria-current="page">Our network</a>
+<div class="yn-menu">
+<button type="button" class="yn-menu-btn" aria-expanded="false" aria-controls="yn-about-menu">About YOUNAN<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 9l7 7 7-7"></path></svg></button>
+<ul id="yn-about-menu" class="yn-submenu">
+<li><a href="https://www.younanmovement.org">Official Page</a></li>
+<li><a href="https://younanfellows26.org">Fellowship Program</a></li>
+</ul>
+</div>
+<a href={import.meta.env.BASE_URL} aria-current="page">Mapping</a>
 <a href="#">Program</a>
 <a href="#">Get involved</a>
 </div>
-<Button variant="primary" href="https://younanfellows26.org">Fellowship program</Button>
 </nav>
 </header>
 <Network client:load />
@@ -76,5 +81,23 @@ const credits = [
 </details>
 </footer>
 </div>
+<script>
+// "About YOUNAN" submenu: opens on mouse hover, and on click/tap or Enter/Space for touch and keyboard.
+const menu = document.querySelector<HTMLElement>('.yn-menu')!;
+const btn = menu.querySelector<HTMLButtonElement>('.yn-menu-btn')!;
+const isOpen = () => btn.getAttribute('aria-expanded') === 'true';
+const setOpen = (open: boolean) => btn.setAttribute('aria-expanded', String(open));
+let hovering = false; // a click while the mouse already holds the menu open must not close it
+menu.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') { hovering = true; setOpen(true); } });
+menu.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') { hovering = false; setOpen(false); } });
+btn.addEventListener('click', (e) => setOpen(hovering && e.detail > 0 ? true : !isOpen()));
+menu.addEventListener('focusout', (e) => { if (!hovering && e.relatedTarget && !menu.contains(e.relatedTarget as Node)) setOpen(false); });
+document.addEventListener('pointerdown', (e) => { if (!menu.contains(e.target as Node)) setOpen(false); });
+document.addEventListener('keydown', (e) => {
+  if (e.key !== 'Escape' || !isOpen()) return;
+  if (menu.contains(document.activeElement)) btn.focus();
+  setOpen(false);
+});
+</script>
 </body>
 </html>

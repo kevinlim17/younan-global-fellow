@@ -3,6 +3,17 @@ body{margin:0;background:#faf9f6}
 a{color:#020024}a:hover{color:#4f5b69}
 .yn-nav a{text-decoration:none;padding:2px 2px}
 .yn-nav a[aria-current="page"]{background:linear-gradient(transparent 58%,#fcf5af 58%)}
+/* "About YOUNAN" submenu. The list's transparent top padding bridges the gap, so the mouse can travel to it without closing it. */
+.yn-menu{position:relative}
+.yn-menu-btn{display:inline-flex;align-items:center;gap:6px;padding:2px;border:0;background:none;color:#020024;font:inherit;cursor:pointer}.yn-menu-btn:hover{color:#4f5b69}
+.yn-menu-btn svg{transition:transform .15s ease}.yn-menu-btn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.yn-submenu{display:none;position:absolute;left:-12px;top:100%;z-index:600;margin:0;padding:10px 0 0;list-style:none}
+.yn-menu-btn[aria-expanded="true"]+.yn-submenu{display:block}
+.yn-submenu li{background:#faf9f6;border:2px solid #020024;border-width:0 2px}
+.yn-submenu li:first-child{border-top-width:2px;border-radius:12px 12px 0 0}.yn-submenu li:last-child{border-bottom-width:2px;border-radius:0 0 12px 12px;box-shadow:3px 4px 2px 0 #fcf5af}
+.yn-submenu li+li{border-top:1px solid #02002433}
+.yn-submenu a{display:block;padding:12px 16px;border-radius:10px;white-space:nowrap}.yn-submenu a:hover{background:#e3eefa;color:#020024}
+.yn-menu-btn:focus-visible,.yn-nav a:focus-visible{outline:3px solid #020024;outline-offset:2px}
 .yn-globe{cursor:grab;touch-action:pan-y;user-select:none;-webkit-user-select:none}.yn-globe.is-over{cursor:pointer}.yn-globe.is-drag{cursor:grabbing}
 .yn-pin{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;padding:0;border:0;background:none;cursor:pointer;display:grid;place-items:center;border-radius:50%;font-family:inherit}
 .yn-pin i{position:relative;display:grid;place-items:center;width:28px;height:28px;box-sizing:border-box;border-radius:50%;background:#fcf5af;border:2.5px solid #020024;color:#020024;font-style:normal;font-size:12px;font-weight:800;line-height:1;transition:transform .15s ease}
