@@ -65,7 +65,7 @@ const credits = [
 <p class="yn-footer-title"><b>Asia’s NextGen Democracy Movements &amp;&nbsp;Initiatives</b></p>
 <ul class="yn-credits">
 {credits.map((c) => (
-<li><span style="color: #5c5b6b;">{c.role}:</span> <b>{c.name}</b> <a href={`mailto:${c.email}`}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" />{c.email}</a></li>
+<li><span style="color: #5c5b6b;">{c.role}:</span> <b>{c.name}</b> <a href={`mailto:${c.email}`}><FontAwesomeIcon icon={faEnvelope} aria-hidden="true" /><span>{c.email}</span></a></li>
 ))}
 </ul>
 </div>

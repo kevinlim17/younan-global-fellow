@@ -82,7 +82,9 @@ a{color:#020024}a:hover{color:#4f5b69}
 .yn-footer-title{margin:0;font-size:18px;line-height:26px;color:#5c5b6b}.yn-footer-title b{font-weight:800;color:#020024}
 .yn-credits{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:2px}
 .yn-credits a{text-decoration:none;white-space:nowrap}.yn-credits a:hover{text-decoration:underline}
-.yn-credits svg{color:#4f5b69;margin-right:6px}
+.yn-credits a span{font-size:.8em}
+/* Font Awesome's default is -.125em; NanumSquare Neo draws its letters about 1px lower, so the icon follows. */
+.yn-credits svg{color:#4f5b69;margin-right:6px;vertical-align:-.19em}
 .yn-oss-pop .t th,.yn-oss-pop .t td{overflow-wrap:break-word}
 /* Narrow: three columns don't fit, so each row becomes "project · license" over "used for". */
 @media (max-width:560px){
