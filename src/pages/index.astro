@@ -11,8 +11,15 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
+import * as FLAGS from 'country-flag-icons/string/3x2';
+import ORGS from '../../data/organizations.json';
 
 config.autoAddCss = false; // the stylesheet is imported above; rendered on the server, no runtime CSS injection
+
+// Only the flags the data needs, as data URIs, so a new country in the JSON gets its flag without a code change.
+const svgs: Record<string, string> = { ...FLAGS };
+const flags: Record<string, string> = {};
+for (const { country: { code } } of ORGS) if (code && svgs[code]) flags[code] = `data:image/svg+xml,${encodeURIComponent(svgs[code])}`;
 
 const credits = [
   { role: 'Founder / Product Manager', name: 'Sohee Yang', email: 'official@younanmovement.org' },
@@ -52,7 +59,7 @@ const credits = [
 </nav>
 </header>
 </div>
-<Network client:load />
+<Network client:load flags={flags} />
 <footer class="yn-footer" style="max-width: 1376px; margin: 0 auto; box-sizing: border-box; display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 24px; border-top: 1px solid #02002433; font-size: 14px; line-height: 22px;">
 <div style="display: flex; flex-direction: column; gap: 8px;">
 <p class="yn-footer-title"><b>Asia’s NextGen Democracy Movements &amp;&nbsp;Initiatives</b></p>
@@ -75,6 +82,7 @@ const credits = [
 <tr><th scope="row"><a href="https://www.naturalearthdata.com" target="_blank" rel="noopener">Natural Earth</a></th><td>Country borders and land on the globe (1:50m)</td><td>Public domain</td></tr>
 <tr><th scope="row"><a href="https://github.com/topojson/world-atlas" target="_blank" rel="noopener">world-atlas 2</a></th><td>TopoJSON copy of Natural Earth that the globe data was built from</td><td>ISC</td></tr>
 <tr><th scope="row"><a href="https://hangeul.naver.com/font" target="_blank" rel="noopener">NanumSquare Neo</a></th><td>Typeface (Naver)</td><td>SIL Open Font License 1.1</td></tr>
+<tr><th scope="row"><a href="https://gitlab.com/catamphetamine/country-flag-icons" target="_blank" rel="noopener">country-flag-icons</a></th><td>Country flags on the globe and in the panel</td><td>MIT</td></tr>
 <tr><th scope="row"><a href="https://react.dev" target="_blank" rel="noopener">React</a></th><td>Runs the globe and the Soople System components (header button, chips, tags)</td><td>MIT</td></tr>
 <tr><th scope="row"><a href="https://astro.build" target="_blank" rel="noopener">Astro</a></th><td>Builds the site</td><td>MIT</td></tr>
 </tbody>

@@ -108,8 +108,6 @@ function centreOf(points: LatLon[]): LatLon {
 }
 const safeUrl = (u: string | null | undefined) => (/^https?:\/\//.test(u || '') ? u : null);
 const plural = (n: number) => n + (n === 1 ? ' organization' : ' organizations');
-// Flag emoji from an ISO 3166 code: each letter maps to a regional indicator symbol. Places without a code (regions, Tibet) get none.
-const flag = (code: string | null) => (code && /^[A-Z]{2}$/.test(code) ? String.fromCodePoint(...[...code].map((c) => 0x1f1e6 + c.charCodeAt(0) - 65)) : '');
 
 function orgView(o: Org, place: Shown) {
   const people = o.representatives.people.map((r) => ({
@@ -160,7 +158,11 @@ const SUB: CSSProperties = { margin: 0, fontSize: 14, lineHeight: '22px', color:
 const ICON: SVGProps<SVGSVGElement> = { width: 18, height: 18, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor', strokeWidth: 2.5, strokeLinecap: 'round', 'aria-hidden': true };
 
 /** Design knobs: spin speed (0–3, default 1) and globe tilt in degrees (0–35, default 18). */
-interface Props { spin?: number; tilt?: number }
+interface Props {
+  spin?: number; tilt?: number;
+  /** Flat flag images (data URIs) by ISO code, picked at build time in index.astro. Places without a code (regions, Tibet) have none. */
+  flags?: Record<string, string>;
+}
 interface State { hover: string | null; sel: string | null; org: number | null; scope: Scope; rot: number; tiltOff: number; zoom: number; dragging: boolean; infoOpen: boolean }
 
 export default class Network extends Component<Props, State> {
@@ -264,6 +266,7 @@ export default class Network extends Component<Props, State> {
     this.target = lon * D;
     this.targetTilt = Math.max(-30, Math.min(62, lat)) * D;
   }
+  flag(code: string | null) { return code ? this.props.flags?.[code] : undefined; }
   tiltRad() {
     const base = (this.props.tilt ?? 18) * D;
     return Math.max(-60 * D, Math.min(70 * D, base + this.tiltOff));
@@ -421,7 +424,7 @@ export default class Network extends Component<Props, State> {
     const { hover, sel, org, scope, dragging, infoOpen } = this.state;
     const t = this.tiltRad(), s0 = Math.sin(t), c0 = Math.cos(t);
     const vis = this.visible();
-    const pins: { key: string; cls: string; style: CSSProperties; label: string; count: number; pick: () => void; enter: () => void }[] = [];
+    const pins: { key: string; cls: string; style: CSSProperties; label: string; count: number; planted: boolean; flag?: string; pick: () => void; enter: () => void }[] = [];
     let tip = null as { name: string; sub: string; style: CSSProperties } | null;
     vis.forEach((p) => {
       const la = p.lat * D, dl = p.lon * D - this.rot, cl = Math.cos(dl);
@@ -436,10 +439,11 @@ export default class Network extends Component<Props, State> {
         cls: 'yn-pin' + (alt ? ' is-alt' : '') + (p.key === sel ? ' is-sel' : '') + (p.key === hover ? ' is-hover' : ''),
         style: { ...pos, opacity: Math.min(1, cosc * 5), zIndex: Math.round(cosc * 100) + (p.key === hover || p.key === sel ? 100 : 0) },
         label: `${p.en}, ${plural(p.shown.length)}`, count: p.shown.length,
+        planted: p.key === sel, flag: this.flag(p.code),
         pick: () => this.select(p.key),
         enter: () => this.setState({ hover: p.key })
       });
-      if (p.key === hover) tip = { name: p.en, sub: plural(p.shown.length), style: pos };
+      if (p.key === hover && p.key !== sel) tip = { name: p.en, sub: plural(p.shown.length), style: pos };
     });
     const bases: { label: string; style: CSSProperties }[] = [];
     this.activeArcs().forEach((a) => {
@@ -481,7 +485,7 @@ export default class Network extends Component<Props, State> {
             <canvas ref={this.cvRef} aria-hidden="true" style={{ position: 'absolute', left: 3, top: 3, width: 'calc(100% - 6px)', height: 'calc(100% - 6px)', borderRadius: '50%' }}></canvas>
             {bases.map((b) => <div key={b.label} className="yn-base" style={b.style}><i></i><span>{b.label}</span></div>)}
             {pins.map((p) => (
-              <button key={p.key} type="button" className={p.cls} style={p.style} aria-label={p.label} onClick={p.pick} onMouseEnter={p.enter} onMouseLeave={this.leavePin} onFocus={p.enter} onBlur={this.leavePin}><i>{p.count}</i></button>
+              <button key={p.key} type="button" className={p.cls} style={p.style} aria-label={p.label} onClick={p.pick} onMouseEnter={p.enter} onMouseLeave={this.leavePin} onFocus={p.enter} onBlur={this.leavePin}><i>{p.count}</i>{p.planted && <span className="yn-flag" aria-hidden="true"><span className="yn-flag-cloth">{p.flag && <img src={p.flag} alt="" />}</span></span>}</button>
             ))}
             {tip && <div className="yn-tip" style={tip.style}><b>{tip.name}</b><span style={MUTED}>{tip.sub}</span></div>}
             <div className="yn-zoom">
@@ -511,7 +515,7 @@ export default class Network extends Component<Props, State> {
                 {!o && (
                   <>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 2 }}>
-                      <h2 style={H2}>{flag(place.code) && <span aria-hidden="true" style={{ marginRight: 8 }}>{flag(place.code)}</span>}{place.en}</h2>
+                      <h2 style={H2}>{this.flag(place.code) && <img className="yn-flag-chip" src={this.flag(place.code)} alt="" />}{place.en}</h2>
                       <p style={SUB}>{plural(place.shown.length)}</p>
                     </div>
                     <div style={{ display: 'flex', flexDirection: 'column', gap: 10 }}>
