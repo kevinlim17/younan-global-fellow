@@ -52,7 +52,7 @@ const en = {
     website: 'Website',
   },
 
-  credits: { founder: 'Founder / Product Manager', developer: 'Developer' },
+  credits: { founder: 'Founder / Product Manager', founderName: 'Sohee Yang', developer: 'Developer', developerName: 'Seung-hyeon Lim' },
   openSource: {
     button: 'Open source & data',
     title: 'Open source & data used on this page',
@@ -121,7 +121,7 @@ const ko: typeof en = {
     website: '홈페이지',
   },
 
-  credits: { founder: '프로덕트 매니저', developer: '개발자' },
+  credits: { founder: '프로덕트 매니저', founderName: '양소희', developer: '개발자', developerName: '임승현' },
   openSource: {
     button: '오픈소스 및 데이터',
     title: '이 웹사이트에 사용된 오픈소스 및 데이터 목록',
