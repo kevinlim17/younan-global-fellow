@@ -24,6 +24,7 @@
 }
 
 body { margin: 0; background: var(--paper); }
+:lang(ko) { word-break: keep-all; overflow-wrap: break-word; }
 a { color: var(--ink); }
 a:hover { color: var(--slate-deep); }
 
@@ -34,3 +35,7 @@ a:hover { color: var(--slate-deep); }
 
 .yn-muted { color: var(--ink-muted); }
 .yn-label { margin: 0; font-size: 12px; line-height: 18px; font-weight: 700; color: var(--ink-muted); }
+
+/* Language switch: a short cross-fade; the globe has its own layer, so it glides if the text above it changes height. */
+.yn-globe-col { view-transition-name: globe; }
+::view-transition-group(*), ::view-transition-old(*), ::view-transition-new(*) { animation-duration: 0.18s; }

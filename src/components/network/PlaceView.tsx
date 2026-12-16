@@ -1,5 +1,5 @@
 import type { Org, ShownPlace } from '../../globe/types.ts';
-import { countOrganizations } from './format.ts';
+import { useLang } from '../../i18n/context.ts';
 import OrgCard from './OrgCard.tsx';
 
 interface Props {
@@ -10,14 +10,15 @@ interface Props {
 
 /** A place and the list of its organizations. */
 export default function PlaceView({ place, flag, onOpenOrg }: Props) {
+  const { lang, t } = useLang();
   return (
     <>
       <div className="yn-place-head">
         <h2>
           {flag && <img className="yn-flag-chip" src={flag} alt="" />}
-          {place.en}
+          {place[lang]}
         </h2>
-        <p className="yn-sub">{countOrganizations(place.shown.length)}</p>
+        <p className="yn-sub">{t.organizations(place.shown.length)}</p>
       </div>
       <div className="yn-org-list">
         {place.shown.map((org) => (

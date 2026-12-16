@@ -2,7 +2,9 @@
 /* With a place open the globe slides over the intro. */
 .yn-intro.is-open { opacity: 0; pointer-events: none; }
 
-.yn-title { margin: 0; font-size: clamp(36px, 11cqw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -1px; text-wrap: balance; }
+.yn-title { margin: 0; font-size: clamp(36px, 11cqw, 52px); line-height: 1.1; font-weight: 900; letter-spacing: -1px; text-wrap: balance; white-space: pre-line; }
+/* Korean: as large as its second line (10.7em) fits the intro's width, which is 360px plus half the spare room. */
+.yn-title:lang(ko) { font-size: calc(4.65cqw - 11.6px); line-height: 1.25; letter-spacing: -0.04em; }
 .yn-lede { max-width: 460px; margin: 0; font-size: 16px; line-height: 28px; text-wrap: pretty; }
 .yn-scopes { display: flex; flex-wrap: wrap; gap: 8px; }
 
@@ -15,6 +17,7 @@
 @container yn-main (max-width: 967.98px) {
   .yn-intro.is-open { opacity: 1; pointer-events: auto; }
   .yn-lede { max-width: none; }
+  .yn-title:lang(ko) { font-size: clamp(36px, 8.4cqw, 52px); }
 }
 @media (prefers-reduced-motion: reduce) {
   .yn-intro { transition: none; }

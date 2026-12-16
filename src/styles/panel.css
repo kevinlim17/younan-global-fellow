@@ -63,4 +63,4 @@
 .yn-activities { margin: 0; font-size: 15px; line-height: 26px; }
 .yn-org-action { display: flex; flex-wrap: wrap; gap: 12px; }
 .yn-contacts { font-size: 14px; line-height: 22px; }
-.yn-links { gap: 6px; }
+.yn-links, .yn-themes { gap: 6px; }

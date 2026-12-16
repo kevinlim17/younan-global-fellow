@@ -1,5 +1,5 @@
 import { Component, createRef } from 'react';
-import type { KeyboardEvent, MouseEvent, PointerEvent } from 'react';
+import type { ContextType, KeyboardEvent, MouseEvent, PointerEvent } from 'react';
 import { drawGlobe } from '../../globe/draw.ts';
 import { buildDotLayers } from '../../globe/land.ts';
 import { centreOf, greatCircle } from '../../globe/math.ts';
@@ -7,6 +7,8 @@ import { GlobeMotion } from '../../globe/motion.ts';
 import { arcsTo } from '../../globe/places.ts';
 import { placeAt, projectToDisc } from '../../globe/projection.ts';
 import type { Arc, DotLayer, Org, ShownPlace, View } from '../../globe/types.ts';
+import { LangContext } from '../../i18n/context.ts';
+import { messages } from '../../i18n/messages.ts';
 import BaseMarker from './BaseMarker.tsx';
 import Pin from './Pin.tsx';
 import PinTip from './PinTip.tsx';
@@ -45,6 +47,9 @@ const isOn = (target: EventTarget, selector: string) => (target as Element).clos
 
 /** The turnable globe: a canvas with the map, and pins laid over it. Handles turning, zooming and hovering. */
 export default class Globe extends Component<Props, State> {
+  static contextType = LangContext;
+  declare context: ContextType<typeof LangContext>;
+
   private motion = new GlobeMotion(this.props.tilt ?? 18);
   private globe = createRef<HTMLDivElement>();
   private canvas = createRef<HTMLCanvasElement>();
@@ -260,7 +265,7 @@ export default class Globe extends Component<Props, State> {
         className={className}
         tabIndex={0}
         role="group"
-        aria-label="Globe: drag to turn, arrow keys to turn, ⌘ + and ⌘ − to zoom"
+        aria-label={messages[this.context].globe.label}
         onKeyDown={this.onKeyDown}
         onPointerDown={this.onPointerDown}
         onPointerMove={this.onPointerMove}
@@ -286,10 +291,10 @@ export default class Globe extends Component<Props, State> {
   }
 
   private renderBases() {
-    const positions = new Map(this.visibleArcs().map((arc) => [arc.base, arc.from])); // one marker per home country
-    return [...positions].map(([country, from]) => {
+    const arcs = new Map(this.visibleArcs().map((arc) => [arc.base.code, arc])); // one marker per home country
+    return [...arcs].map(([code, { base, from }]) => {
       const at = projectToDisc(from, this.motion.view);
-      return at && <BaseMarker key={country} country={country} at={at} />;
+      return at && <BaseMarker key={code} country={base} at={at} />;
     });
   }
 

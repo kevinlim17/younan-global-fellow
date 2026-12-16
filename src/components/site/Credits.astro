@@ -3,12 +3,16 @@ import '@fortawesome/fontawesome-svg-core/styles.css';
 import { config } from '@fortawesome/fontawesome-svg-core';
 import { faEnvelope } from '@fortawesome/free-solid-svg-icons';
 import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { messages, type Lang } from '../../i18n/messages.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = messages[lang].credits;
 
 config.autoAddCss = false; // the stylesheet is imported above; icons are rendered at build time
 
 const people = [
-  { role: 'Founder / Product Manager', name: 'Sohee Yang', email: 'official@younanmovement.org' },
-  { role: 'Developer', name: 'Seung-hyeon Lim', email: 'kevinlim17@icloud.com' },
+  { role: t.founder, name: 'Sohee Yang', email: 'official@younanmovement.org' },
+  { role: t.developer, name: 'Seung-hyeon Lim', email: 'kevinlim17@icloud.com' },
 ];
 ---
 

@@ -1,31 +1,5 @@
 ---
-import '../styles/fonts.css';
-import '../design/soople.css';
-import '../styles/base.css';
-import favicon from '../assets/favicon.svg';
-import Network from '../components/network/Network.tsx';
-import SiteFooter from '../components/site/SiteFooter.astro';
-import SiteHeader from '../components/site/SiteHeader.astro';
-import { flags } from '../globe/flags.ts';
+import Page from '../components/site/Page.astro';
 ---
 
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <link rel="icon" type="image/svg+xml" href={favicon.src} />
-    <title>Asia’s NextGen Democracy Movements &amp; Initiatives</title>
-    <meta
-      name="description"
-      content="Youth-led organizations working for democracy and political participation across Asia."
-    />
-  </head>
-  <body>
-    <div class="yn-page">
-      <SiteHeader />
-      <Network client:load flags={flags} />
-      <SiteFooter />
-    </div>
-  </body>
-</html>
+<Page lang="en" />

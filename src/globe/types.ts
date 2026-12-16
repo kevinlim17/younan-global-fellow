@@ -31,6 +31,7 @@ export interface Place {
   key: string;
   code: string | null;
   en: string;
+  ko: string;
   orgs: Org[];
   /** Countries whose borders light up with this place. */
   codes: string[];
@@ -47,7 +48,7 @@ export type ShownPlace = Place & { shown: Org[] };
 export interface Arc {
   from: LatLon;
   to: LatLon;
-  base: string;
+  base: NonNullable<Org['base']>;
 }
 
 /** How the globe currently faces the viewer (angles in radians). */

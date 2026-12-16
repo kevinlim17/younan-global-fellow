@@ -1,5 +1,7 @@
 import { useRef, useState } from 'react';
 import { placesInScope } from '../../globe/places.ts';
+import { LangContext } from '../../i18n/context.ts';
+import { messages, type Lang } from '../../i18n/messages.ts';
 import type { Org, Scope, ShownPlace } from '../../globe/types.ts';
 import Globe from './Globe.tsx';
 import Intro from './Intro.tsx';
@@ -7,12 +9,13 @@ import Panel from './Panel.tsx';
 import '../../styles/network.css';
 
 interface Props {
+  lang: Lang;
   /** Flag images by ISO code, from globe/flags.ts. */
   flags: Record<string, string>;
 }
 
 /** The main section: intro and scope filter, the globe, and the panel of the open place. */
-export default function Network({ flags }: Props) {
+export default function Network({ lang, flags }: Props) {
   const [scope, setScope] = useState<Scope>('all');
   const [openKey, setOpenKey] = useState<string | null>(null);
   const [openOrgId, setOpenOrgId] = useState<number | null>(null);
@@ -46,21 +49,23 @@ export default function Network({ flags }: Props) {
   }
 
   return (
-    <main className="yn-main">
-      <Intro places={places} scope={scope} onScopeChange={changeScope} isFaded={!!openPlace} />
-      <section className="yn-globe-col" aria-label="Organizations on the globe">
-        <Globe ref={globe} places={places} openPlace={openPlace} openOrg={openOrg} flags={flags} onOpen={open} />
-        {openPlace && (
-          <Panel
-            place={openPlace}
-            org={openOrg}
-            flag={flags[openPlace.code ?? '']}
-            onBack={() => open(openPlace)}
-            onClose={close}
-            onOpenOrg={(org) => openOrganization(openPlace, org)}
-          />
-        )}
-      </section>
-    </main>
+    <LangContext value={lang}>
+      <main className="yn-main">
+        <Intro places={places} scope={scope} onScopeChange={changeScope} isFaded={!!openPlace} />
+        <section className="yn-globe-col" aria-label={messages[lang].globe.section}>
+          <Globe ref={globe} places={places} openPlace={openPlace} openOrg={openOrg} flags={flags} onOpen={open} />
+          {openPlace && (
+            <Panel
+              place={openPlace}
+              org={openOrg}
+              flag={flags[openPlace.code ?? '']}
+              onBack={() => open(openPlace)}
+              onClose={close}
+              onOpenOrg={(org) => openOrganization(openPlace, org)}
+            />
+          )}
+        </section>
+      </main>
+    </LangContext>
   );
 }

@@ -1,0 +1,36 @@
+---
+import { messages, pagePath, type Lang } from '../../i18n/messages.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const languages: { code: Lang; label: string }[] = [
+  { code: 'en', label: 'EN' },
+  { code: 'ko', label: '한국어' },
+];
+---
+
+<nav class="yn-lang" aria-label={messages[lang].nav.language}>
+  {
+    languages.map(({ code, label }) => (
+      <a href={pagePath(code)} hreflang={code} lang={code} aria-current={code === lang ? 'true' : undefined} data-astro-prefetch="load">
+        <span style={`view-transition-name: lang-${code}`}>{label}</span>
+      </a>
+    ))
+  }
+</nav>
+
+<script>
+  // The globe, filter and open organization live on in the persisted island (Page.astro).
+  // The router scrolls to the top and drops the focus, so put both back.
+  document.addEventListener('astro:before-swap', (event) => {
+    if (!event.sourceElement?.closest('.yn-lang')) return;
+    const { scrollX, scrollY } = window;
+    document.addEventListener(
+      'astro:after-swap',
+      () => {
+        window.scrollTo({ left: scrollX, top: scrollY, behavior: 'instant' });
+        document.querySelector<HTMLElement>('.yn-lang [aria-current]')?.focus({ preventScroll: true });
+      },
+      { once: true },
+    );
+  });
+</script>

@@ -1,0 +1,39 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import '../../styles/fonts.css';
+import '../../design/soople.css';
+import '../../styles/base.css';
+import favicon from '../../assets/favicon.svg';
+import Network from '../network/Network.tsx';
+import SiteFooter from './SiteFooter.astro';
+import SiteHeader from './SiteHeader.astro';
+import { flags } from '../../globe/flags.ts';
+import { messages, pagePath, type Lang } from '../../i18n/messages.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+const t = messages[lang];
+---
+
+<!doctype html>
+<html lang={lang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <link rel="icon" type="image/svg+xml" href={favicon.src} />
+    <title>{t.title}</title>
+    <meta name="description" content={t.description} />
+    {
+      Astro.site &&
+        (['en', 'ko'] as const).map((code) => <link rel="alternate" hreflang={code} href={new URL(pagePath(code), Astro.site)} />)
+    }
+    {/* Switching language swaps the text in place instead of reloading the page. */}
+    <ClientRouter />
+  </head>
+  <body>
+    <div class="yn-page">
+      <SiteHeader lang={lang} />
+      <Network client:load transition:persist="network" lang={lang} flags={flags} />
+      <SiteFooter lang={lang} />
+    </div>
+  </body>
+</html>

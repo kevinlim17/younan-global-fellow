@@ -2,12 +2,7 @@ import ORGS from '../../data/organizations.json';
 import { BORDERS, borderCentre } from './land.ts';
 import type { Arc, LatLon, Org, Place, Scope, ShownPlace } from './types.ts';
 
-const SCOPES: [Scope, string][] = [
-  ['all', 'All'],
-  ['national', 'National'],
-  ['regional', 'Regional'],
-  ['diaspora', 'Diaspora'],
-];
+const SCOPES: Scope[] = ['all', 'national', 'regional', 'diaspora'];
 
 /** Pin position per place: [lat, lon, nudge x px, nudge y px]. Key = ISO code, or country.en when the code is null. */
 const PLACE_POS: Record<string, [number, number, number?, number?]> = {
@@ -64,7 +59,7 @@ function buildPlaces(): Place[] {
   }
 
   return [...groups].flatMap(([key, orgs]) => {
-    const { code, en } = orgs[0].country;
+    const { code, en, ko } = orgs[0].country;
     const position = PLACE_POS[key] ?? borderCentre(code);
     if (!position) {
       console.warn(`[network] No globe position for "${key}"; skipping ${orgs.length} organization(s). Add it to PLACE_POS.`);
@@ -72,7 +67,7 @@ function buildPlaces(): Place[] {
     }
     const [lat, lon, nudgeX = 0, nudgeY = 0] = position;
     const codes = (REGION_MEMBERS[key] ?? (code ? [code] : [])).filter((member) => BORDERS[member]);
-    return [{ key, code, en, orgs, codes, lat, lon, nudge: [nudgeX, nudgeY] }];
+    return [{ key, code, en, ko, orgs, codes, lat, lon, nudge: [nudgeX, nudgeY] }];
   });
 }
 
@@ -87,13 +82,10 @@ export function placesInScope(scope: Scope): ShownPlace[] {
 }
 
 /** Filter options with how many organizations each has; empty scopes are left out. */
-export const SCOPE_OPTIONS = SCOPES.map(([scope, label]) => ({
+export const SCOPE_OPTIONS = SCOPES.map((scope) => ({
   scope,
-  label,
   count: scope === 'all' ? ORGS.length : ORGS.filter((org) => org.scope === scope).length,
 })).filter((option) => option.count > 0);
-
-export const scopeLabel = (scope: string) => SCOPES.find(([key]) => key === scope)?.[1] ?? scope;
 
 /** Regional and diaspora places get a dashed pin. */
 export const hasNoNationalOrgs = (place: ShownPlace) => place.shown.every((org) => org.scope !== 'national');
@@ -106,6 +98,6 @@ export function basePosition(org: Org): LatLon | null {
 export function arcsTo(place: Place, orgs: Org[]): Arc[] {
   return orgs.flatMap((org) => {
     const from = basePosition(org);
-    return from && org.base ? [{ from, to: [place.lat, place.lon], base: org.base.en }] : [];
+    return from && org.base ? [{ from, to: [place.lat, place.lon], base: org.base }] : [];
   });
 }

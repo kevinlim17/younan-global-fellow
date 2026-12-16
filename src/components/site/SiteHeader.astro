@@ -1,24 +1,29 @@
 ---
 import logo from '../../assets/younan-logo.png';
 import { Mark } from '../../design/index.tsx';
+import { messages, pagePath, type Lang } from '../../i18n/messages.ts';
 import AboutMenu from './AboutMenu.astro';
+import LanguageToggle from './LanguageToggle.astro';
 import '../../styles/header.css';
 
-const home = import.meta.env.BASE_URL;
+const { lang } = Astro.props as { lang: Lang };
+const t = messages[lang].nav;
+const home = pagePath(lang);
 ---
 
 <div class="yn-header-wrap">
   <header class="yn-header">
-    <a class="yn-brand" href={home}>
+    <a class="yn-brand" href={home} data-astro-reload>
       <Mark size={44} decorative />
       <img src={logo.src} alt="YOUNAN Movement" />
     </a>
-    <nav class="yn-nav" aria-label="Main">
-      <AboutMenu />
-      <a href={home} aria-current="page">Mapping</a>
+    <nav class="yn-nav" aria-label={t.main}>
+      <AboutMenu lang={lang} />
+      <a href={home} aria-current="page" data-astro-reload>{t.mapping}</a>
       {/* Not built yet: give them an href and drop aria-disabled once the pages exist. */}
-      <a role="link" aria-disabled="true">Program</a>
-      <a role="link" aria-disabled="true">Get involved</a>
+      <a role="link" aria-disabled="true">{t.program}</a>
+      <a role="link" aria-disabled="true">{t.getInvolved}</a>
     </nav>
+    <LanguageToggle lang={lang} />
   </header>
 </div>

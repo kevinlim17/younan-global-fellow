@@ -2,6 +2,7 @@
 
 Mechanical cleanup (links / contacts / themes) is parsed from the CSV.
 Names and representatives need human judgment, so they live in NAMES / REPS below.
+English values come from the optional "…(EN)" columns; an empty cell stays empty (null / []) and the English page shows "—".
 Anything translated or guessed (not in the CSV) is listed in each org's `review` field.
 
 Run: python3 scripts/build_organizations.py
@@ -206,6 +207,15 @@ def slugify(s):
     return re.sub(r"[^a-z0-9]+", "-", s.lower()).strip("-")
 
 
+def bilingual(row, column):
+    """A Korean column with its optional English twin, e.g. 유형 and 유형(EN)."""
+    return {"ko": (row[column] or "").strip() or None, "en": (row.get(f"{column}(EN)") or "").strip() or None}
+
+
+def split_list(cell):
+    return [t.strip() for t in (cell or "").split(",") if t.strip()]
+
+
 def build(row):
     no = int(row["No"])
     primary, secondary, lang, aliases, review = NAMES[no]
@@ -233,9 +243,9 @@ def build(row):
         "linkNote": "; ".join(link_notes) or None,
         "contacts": contacts,
         "contactNote": "; ".join(contact_notes) or None,
-        "type": row["유형"].strip(),
-        "themes": [t.strip() for t in row["핵심 테마"].split(",") if t.strip()],
-        "activities": row["주요 활동·성과"].strip() or None,
+        "type": bilingual(row, "유형"),
+        "themes": {lang: split_list(cell) for lang, cell in bilingual(row, "핵심 테마").items()},
+        "activities": bilingual(row, "주요 활동·성과"),
         "review": review,
     }
 
@@ -253,6 +263,9 @@ def main():
         for c in o["contacts"]:
             if c["type"] == "email":
                 assert EMAIL.fullmatch(c["value"]), (o["id"], c)
+
+        for field in ("type", "themes", "activities"):
+            assert not re.search("[가-힣]", str(o[field]["en"])), f"Korean text in the English {field} of No {o['id']}"
 
     OUT.write_text(json.dumps(orgs, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     print(f"wrote {len(orgs)} orgs -> {OUT.relative_to(ROOT)}")

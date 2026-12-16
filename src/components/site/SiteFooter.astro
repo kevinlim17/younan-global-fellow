@@ -1,13 +1,16 @@
 ---
 import Credits from './Credits.astro';
 import OpenSource from './OpenSource.astro';
+import { messages, type Lang } from '../../i18n/messages.ts';
 import '../../styles/footer.css';
+
+const { lang } = Astro.props as { lang: Lang };
 ---
 
 <footer class="yn-footer">
   <div class="yn-footer-info">
-    <p class="yn-footer-title"><b>Asia’s NextGen Democracy Movements &amp;&nbsp;Initiatives</b></p>
-    <Credits />
+    <p class="yn-footer-title"><b>{messages[lang].title}</b></p>
+    <Credits lang={lang} />
   </div>
-  <OpenSource />
+  <OpenSource lang={lang} />
 </footer>

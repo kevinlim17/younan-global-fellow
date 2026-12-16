@@ -46,15 +46,24 @@
       }
     ],
     "contactNote": null,
-    "type": "비영리",
-    "themes": [
-      "청년 시민교육",
-      "디지털 시대 시민참여",
-      "청년 정치/사회참여",
-      "일상의 민주주의",
-      "글로벌 연대"
-    ],
-    "activities": null,
+    "type": {
+      "ko": "비영리",
+      "en": "Nonprofit"
+    },
+    "themes": {
+      "ko": [
+        "청년 시민교육",
+        "디지털 시대 시민참여",
+        "청년 정치/사회참여",
+        "일상의 민주주의",
+        "글로벌 연대"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": null,
+      "en": null
+    },
     "review": []
   },
   {
@@ -97,13 +106,22 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": "사이트에 문의처 미공개 (회원가입 링크만 있음)",
-    "type": "一般社団法人",
-    "themes": [
-      "피선거권 연령·공탁금 인하",
-      "학교 민주주의",
-      "청년정책"
-    ],
-    "activities": "39세 이하로 구성. '일본판 유스 팔러먼트 2026'(2026.6) 정당 대표 대상 정책제언. 2026.10 문부과학성 중앙교육심의회 발표",
+    "type": {
+      "ko": "일반사단법인(一般社団法人)",
+      "en": "General incorporated association (一般社団法人)"
+    },
+    "themes": {
+      "ko": [
+        "피선거권 연령·공탁금 인하",
+        "학교 민주주의",
+        "청년정책"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "39세 이하로 구성. '일본판 유스 팔러먼트 2026'(2026.6) 정당 대표 대상 정책제언. 2026.10 문부과학성 중앙교육심의회 발표",
+      "en": null
+    },
     "review": []
   },
   {
@@ -153,11 +171,20 @@
       }
     ],
     "contactNote": null,
-    "type": "一般社団法人, SNS 기반 정치정보 발신",
-    "themes": [
-      "U30 투표·입후보 촉진"
-    ],
-    "activities": "2019 참원선 직전 출범. 2026.7 日本若者協議会와 'YOUTH RUN PROJECT: U40 입후보 세미나' 공동 주최",
+    "type": {
+      "ko": "일반사단법인(一般社団法人), SNS 기반 정치정보 발신",
+      "en": "General incorporated association (一般社団法人) sharing political information on social media"
+    },
+    "themes": {
+      "ko": [
+        "U30 투표·입후보 촉진"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2019 참원선 직전 출범. 2026.7 日本若者協議会와 'YOUTH RUN PROJECT: U40 입후보 세미나' 공동 주최",
+      "en": null
+    },
     "review": []
   },
   {
@@ -215,11 +242,20 @@
       }
     ],
     "contactNote": "공개 메일 미확인",
-    "type": "운영: 一般社団法人NewScene",
-    "themes": [
-      "청년 여성 정치대표성"
-    ],
-    "activities": "2022.8 시작. 20~30대 여성(트랜스 여성 포함)·논바이너리 지방의원 후보 지원. 2023 통일지방선거 29명 지원, 24명 당선",
+    "type": {
+      "ko": "일반사단법인(一般社団法人) NewScene에서 운영",
+      "en": "Run by NewScene, a general incorporated association (一般社団法人)"
+    },
+    "themes": {
+      "ko": [
+        "청년 여성 정치대표성"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2022.8 시작. 20~30대 여성(트랜스 여성 포함)·논바이너리 지방의원 후보 지원. 2023 통일지방선거 29명 지원, 24명 당선",
+      "en": null
+    },
     "review": []
   },
   {
@@ -269,12 +305,21 @@
       }
     ],
     "contactNote": "메일·전화 미공개",
-    "type": "주식회사 (2018.2 설립, 정책공창 플랫폼)",
-    "themes": [
-      "시빅테크",
-      "정책 공동창출"
-    ],
-    "activities": "정책공창 플랫폼 'PoliPoli', 행정 의견수렴 사이트 'PoliPoli Gov', 정책 미디어 '政治ドットコム' 운영. 2026.2 고교생 정책 아이디어를 플랫폼에 공개, 2026.5 기후시와 AI 활용 시민의견 분석 실증, 2026.7 정당과 청년 참여 지구규모 과제 공부모임 운영 협력",
+    "type": {
+      "ko": "주식회사 (2018.2 설립, 정책공창 플랫폼)",
+      "en": "Stock company (founded Feb 2018; policy co-creation platform)"
+    },
+    "themes": {
+      "ko": [
+        "시빅테크",
+        "정책 공동창출"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "정책공창 플랫폼 'PoliPoli', 행정 의견수렴 사이트 'PoliPoli Gov', 정책 미디어 '政治ドットコム' 운영. 2026.2 고교생 정책 아이디어를 플랫폼에 공개, 2026.5 기후시와 AI 활용 시민의견 분석 실증, 2026.7 정당과 청년 참여 지구규모 과제 공부모임 운영 협력",
+      "en": null
+    },
     "review": []
   },
   {
@@ -332,12 +377,21 @@
       }
     ],
     "contactNote": null,
-    "type": "사단법인",
-    "themes": [
-      "18세 공민권",
-      "아동·청소년 권익"
-    ],
-    "activities": "2005년부터 투표연령 하향 공동 추진. 2022 개헌 복결 53% 동의 확보, 청년기본법에 '18세 공민권 보장' 명시 추진. 2026 청년단체 연대 기자회견 참여",
+    "type": {
+      "ko": "사단법인",
+      "en": "Incorporated association"
+    },
+    "themes": {
+      "ko": [
+        "18세 공민권",
+        "아동·청소년 권익"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2005년부터 투표연령 하향 공동 추진. 2022 개헌 복결 53% 동의 확보, 청년기본법에 '18세 공민권 보장' 명시 추진. 2026 청년단체 연대 기자회견 참여",
+      "en": null
+    },
     "review": [
       "번역명 — 공식 영문명 확인 필요"
     ]
@@ -384,12 +438,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "사단법인 (2018 설립)",
-    "themes": [
-      "18세 공민권",
-      "대학 학생권"
-    ],
-    "activities": "선거파면법 개정을 통한 18세 공민권 추진, 대학법 개정 촉구. 2026.4·7·10 입법원 기자회견",
+    "type": {
+      "ko": "사단법인 (2018 설립)",
+      "en": "Incorporated association (founded 2018)"
+    },
+    "themes": {
+      "ko": [
+        "18세 공민권",
+        "대학 학생권"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "선거파면법 개정을 통한 18세 공민권 추진, 대학법 개정 촉구. 2026.4·7·10 입법원 기자회견",
+      "en": null
+    },
     "review": [
       "번역명 — 공식 영문명 확인 필요"
     ]
@@ -436,12 +499,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "사단법인",
-    "themes": [
-      "청년 입법 의제",
-      "대표성"
-    ],
-    "activities": "2026.10 12개 청년단체와 '10+1 청년 우선법안' 제안. 2026.12 18세 공민권 즉시 시행 성명. 2026.11 학생회 성별 보장할당 제안",
+    "type": {
+      "ko": "사단법인",
+      "en": "Incorporated association"
+    },
+    "themes": {
+      "ko": [
+        "청년 입법 의제",
+        "대표성"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2026.10 12개 청년단체와 '10+1 청년 우선법안' 제안. 2026.12 18세 공민권 즉시 시행 성명. 2026.11 학생회 성별 보장할당 제안",
+      "en": null
+    },
     "review": [
       "번역명 — 공식 영문명 확인 필요"
     ]
@@ -488,12 +560,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "대학 학생회 연합 사단법인",
-    "themes": [
-      "학생 자치",
-      "학내 민주주의"
-    ],
-    "activities": "대학법 '6대 학권개혁'(교무회의 학생 비율 1/5 등) 제안. 2026.4 가오슝시 청년국과 남부 학생회 간부 약 40명 교육",
+    "type": {
+      "ko": "대학 학생회 연합 사단법인",
+      "en": "Incorporated association of university student unions"
+    },
+    "themes": {
+      "ko": [
+        "학생 자치",
+        "학내 민주주의"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "대학법 '6대 학권개혁'(교무회의 학생 비율 1/5 등) 제안. 2026.4 가오슝시 청년국과 남부 학생회 간부 약 40명 교육",
+      "en": null
+    },
     "review": [
       "번역명 — 공식 영문명 확인 필요"
     ]
@@ -538,12 +619,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "사단법인",
-    "themes": [
-      "18세 공민권",
-      "교육 의제"
-    ],
-    "activities": "18세 공민권 청년단체 연대 참여, 국민교육법 관련 제언. 2026.4·10 기자회견",
+    "type": {
+      "ko": "사단법인",
+      "en": "Incorporated association"
+    },
+    "themes": {
+      "ko": [
+        "18세 공민권",
+        "교육 의제"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "18세 공민권 청년단체 연대 참여, 국민교육법 관련 제언. 2026.4·10 기자회견",
+      "en": null
+    },
     "review": []
   },
   {
@@ -588,12 +678,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "사단법인",
-    "themes": [
-      "18세 공민권",
-      "개헌 복결 문턱 하향"
-    ],
-    "activities": "18세 공민권 연대 참여, 개헌 복결 문턱 하향 촉구(2026.10)",
+    "type": {
+      "ko": "사단법인",
+      "en": "Incorporated association"
+    },
+    "themes": {
+      "ko": [
+        "18세 공민권",
+        "개헌 복결 문턱 하향"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "18세 공민권 연대 참여, 개헌 복결 문턱 하향 촉구(2026.10)",
+      "en": null
+    },
     "review": [
       "번역명 — 공식 영문명 확인 필요"
     ]
@@ -636,12 +735,21 @@
       }
     ],
     "contactNote": null,
-    "type": "시빅테크 커뮤니티 (2012~)",
-    "themes": [
-      "시빅테크",
-      "정보공개·개방협업"
-    ],
-    "activities": "정기 해커톤 운영(2026.5 제73회). g0v Summit 2026(2026.5) 개방문화재단·중앙연구원 법률연구소와 공동 개최. 2025.9 해커톤에서 공민과학기술 청년 역량강화 워크숍 병행",
+    "type": {
+      "ko": "시빅테크 커뮤니티 (2012~)",
+      "en": "Civic tech community (since 2012)"
+    },
+    "themes": {
+      "ko": [
+        "시빅테크",
+        "정보공개·개방협업"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "정기 해커톤 운영(2026.5 제73회). g0v Summit 2026(2026.5) 개방문화재단·중앙연구원 법률연구소와 공동 개최. 2025.9 해커톤에서 공민과학기술 청년 역량강화 워크숍 병행",
+      "en": null
+    },
     "review": []
   },
   {
@@ -682,12 +790,21 @@
       }
     ],
     "contactNote": null,
-    "type": "NGO (2014 설립)",
-    "themes": [
-      "선거자금 투명성",
-      "청년 정책 감시"
-    ],
-    "activities": "청년 주도 이니셔티브로 설립. 선거자금 보고 모니터링, UN UPR 보고서 제출. 2026 시민사회 규제 입법 감시 주도로 보고됨",
+    "type": {
+      "ko": "NGO (2014 설립)",
+      "en": "NGO (founded 2014)"
+    },
+    "themes": {
+      "ko": [
+        "선거자금 투명성",
+        "청년 정책 감시"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "청년 주도 이니셔티브로 설립. 선거자금 보고 모니터링, UN UPR 보고서 제출. 2026 시민사회 규제 입법 감시 주도로 보고됨",
+      "en": null
+    },
     "review": []
   },
   {
@@ -730,13 +847,22 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": "공식 사이트에 메일·전화 미공개, Facebook·X·Instagram 계정으로만 안내",
-    "type": "시빅테크 (2019~)",
-    "themes": [
-      "시빅테크",
-      "의회 감시",
-      "참여 민주주의"
-    ],
-    "activities": "Parliament Watch, They Work For Us, Bangkok Budgeting, 개헌 참여 도구 DreamCon 운영. 2026.10.26 태국 국회에서 AAPO Regional Con 2026 개최",
+    "type": {
+      "ko": "시빅테크 (2019~)",
+      "en": "Civic tech (since 2019)"
+    },
+    "themes": {
+      "ko": [
+        "시빅테크",
+        "의회 감시",
+        "참여 민주주의"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "Parliament Watch, They Work For Us, Bangkok Budgeting, 개헌 참여 도구 DreamCon 운영. 2026.10.26 태국 국회에서 AAPO Regional Con 2026 개최",
+      "en": null
+    },
     "review": []
   },
   {
@@ -770,12 +896,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "학생 운동 조직",
-    "themes": [
-      "학생 인권",
-      "교육 민주화"
-    ],
-    "activities": "2020 시위 당시 플래시몹 주도. 2025 'Hope Theatre' 결성, 연극으로 교육·학생권 문제 제기",
+    "type": {
+      "ko": "학생 운동 조직",
+      "en": "Student movement organization"
+    },
+    "themes": {
+      "ko": [
+        "학생 인권",
+        "교육 민주화"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2020 시위 당시 플래시몹 주도. 2025 'Hope Theatre' 결성, 연극으로 교육·학생권 문제 제기",
+      "en": null
+    },
     "review": []
   },
   {
@@ -818,13 +953,22 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "청년주도 비영리 (2019 설립)",
-    "themes": [
-      "굿거버넌스",
-      "반부패",
-      "청년 거버넌스"
-    ],
-    "activities": "UP 학생들이 설립. Filipino Youth Democracy Summit 2025, Good Governance Conference 2025·2026 개최. SK(청년의회) 협력",
+    "type": {
+      "ko": "청년주도 비영리 (2019 설립)",
+      "en": "Youth-led nonprofit (founded 2019)"
+    },
+    "themes": {
+      "ko": [
+        "굿거버넌스",
+        "반부패",
+        "청년 거버넌스"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "UP 학생들이 설립. Filipino Youth Democracy Summit 2025, Good Governance Conference 2025·2026 개최. SK(청년의회) 협력",
+      "en": null
+    },
     "review": []
   },
   {
@@ -871,12 +1015,21 @@
       }
     ],
     "contactNote": null,
-    "type": "예술가·학생 활동가 집단",
-    "themes": [
-      "청년 정치 어젠다",
-      "인권·민주주의"
-    ],
-    "activities": "2021년부터 전국 청년 협의로 30쪽 분량 청년 어젠다 작성. 2025 중간선거에서 후보 대상 청년 어젠다 지지 서명 캠페인",
+    "type": {
+      "ko": "예술가·학생 활동가 집단",
+      "en": "Collective of artists and student activists"
+    },
+    "themes": {
+      "ko": [
+        "청년 정치 어젠다",
+        "인권·민주주의"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2021년부터 전국 청년 협의로 30쪽 분량 청년 어젠다 작성. 2025 중간선거에서 후보 대상 청년 어젠다 지지 서명 캠페인",
+      "en": null
+    },
     "review": []
   },
   {
@@ -926,12 +1079,21 @@
       }
     ],
     "contactNote": null,
-    "type": "사회적기업 (2019 부트캠프로 시작)",
-    "themes": [
-      "청년 정책참여",
-      "선거 정보"
-    ],
-    "activities": "Think Policy Academy로 청년 리더 1,400명 이상 교육. What Is Up, Indonesia?와 선거 정보 플랫폼 Bijak Memilih 공동 운영",
+    "type": {
+      "ko": "사회적기업 (2019 부트캠프로 시작)",
+      "en": "Social enterprise (began as a bootcamp in 2019)"
+    },
+    "themes": {
+      "ko": [
+        "청년 정책참여",
+        "선거 정보"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "Think Policy Academy로 청년 리더 1,400명 이상 교육. What Is Up, Indonesia?와 선거 정보 플랫폼 Bijak Memilih 공동 운영",
+      "en": null
+    },
     "review": []
   },
   {
@@ -991,12 +1153,21 @@
       }
     ],
     "contactNote": null,
-    "type": "재단",
-    "themes": [
-      "청년 정치의식 조사",
-      "시민교육"
-    ],
-    "activities": "National Kawula17 Survey 분기 발간(2026 Q1·Q2), 선거법 개정 퀵폴(2026.6). 'Kawula17 Goes to School' 2025 17개 도시",
+    "type": {
+      "ko": "재단",
+      "en": "Foundation"
+    },
+    "themes": {
+      "ko": [
+        "청년 정치의식 조사",
+        "시민교육"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "National Kawula17 Survey 분기 발간(2026 Q1·Q2), 선거법 개정 퀵폴(2026.6). 'Kawula17 Goes to School' 2025 17개 도시",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1030,12 +1201,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "청년 페미니스트 조직",
-    "themes": [
-      "청년 여성 정치교육",
-      "젠더 대표성"
-    ],
-    "activities": "2025.6 '청년 여성 정치교육' 세션 운영. 2025.8 탕에랑 군에 성폭력 대응 SOP 제안. 2026.8 UN Women 청년조직 프로파일",
+    "type": {
+      "ko": "청년 페미니스트 조직",
+      "en": "Young feminist organization"
+    },
+    "themes": {
+      "ko": [
+        "청년 여성 정치교육",
+        "젠더 대표성"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2025.6 '청년 여성 정치교육' 세션 운영. 2025.8 탕에랑 군에 성폭력 대응 SOP 제안. 2026.8 UN Women 청년조직 프로파일",
+      "en": null
+    },
     "review": [
       "번역명 — 공식 영문명 확인 필요"
     ]
@@ -1082,12 +1262,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "청년주도 비영리 (2018 설립)",
-    "themes": [
-      "소수자·다양성",
-      "민주적 참여"
-    ],
-    "activities": "인종·종교 차별 해소 교육, 교육부 대상 반차별 옹호. Interfaith Youth Alliance(2025). 'Gerak Progresif' 3기 북부(2026.12)",
+    "type": {
+      "ko": "청년주도 비영리 (2018 설립)",
+      "en": "Youth-led nonprofit (founded 2018)"
+    },
+    "themes": {
+      "ko": [
+        "소수자·다양성",
+        "민주적 참여"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "인종·종교 차별 해소 교육, 교육부 대상 반차별 옹호. Interfaith Youth Alliance(2025). 'Gerak Progresif' 3기 북부(2026.12)",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1138,12 +1327,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "청년 풀뿌리 운동 (학생운동으로 시작)",
-    "themes": [
-      "선거연령 하향",
-      "청년 유권자 교육"
-    ],
-    "activities": "헌법 개정으로 선거연령 21세→18세 하향 성과(2019). 이후 유권자 교육 모듈·콘텐츠 제작, Parlimen Digital, Seeds For Democracy, Youth Defence Summit 운영",
+    "type": {
+      "ko": "청년 풀뿌리 운동 (학생운동으로 시작)",
+      "en": "Youth grassroots movement (began as a student movement)"
+    },
+    "themes": {
+      "ko": [
+        "선거연령 하향",
+        "청년 유권자 교육"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "헌법 개정으로 선거연령 21세→18세 하향 성과(2019). 이후 유권자 교육 모듈·콘텐츠 제작, Parlimen Digital, Seeds For Democracy, Youth Defence Summit 운영",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1186,12 +1384,21 @@
       }
     ],
     "contactNote": null,
-    "type": "비당파 자원봉사 청년 커뮤니티 (2018 학생단체로 시작, 2023.8 독립)",
-    "themes": [
-      "정치 리터러시",
-      "시민역량 강화"
-    ],
-    "activities": "GE2025 유권자 교육 포털 운영, 디지털 매거진 Jom과 싱가포르 첫 유권자 매칭 퀴즈 개발. 2024 Ethos Books에서 'The CAPE Handbook to Advocacy in Singapore' 발간",
+    "type": {
+      "ko": "비당파 자원봉사 청년 커뮤니티 (2018 학생단체로 시작, 2023.8 독립)",
+      "en": "Nonpartisan, volunteer-run youth community (began as a student group in 2018; independent since Aug 2023)"
+    },
+    "themes": {
+      "ko": [
+        "정치 리터러시",
+        "시민역량 강화"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "GE2025 유권자 교육 포털 운영, 디지털 매거진 Jom과 싱가포르 첫 유권자 매칭 퀴즈 개발. 2024 Ethos Books에서 'The CAPE Handbook to Advocacy in Singapore' 발간",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1241,12 +1448,21 @@
       }
     ],
     "contactNote": null,
-    "type": "표현의 자유 활동 단체 (2018.1 청년 활동가들이 설립)",
-    "themes": [
-      "표현의 자유",
-      "언론자유 모니터링"
-    ],
-    "activities": "월간 표현의 자유 보고서 발간(2026.3 기준 133개 타운십 통신 차단 집계 등). 군정 선거 기간 탄압 보고서, 2026.6 말 기준 수감 언론인 17명 집계. 2018 네덜란드 Human Rights Tulip Award",
+    "type": {
+      "ko": "표현의 자유 활동 단체 (2018.1 청년 활동가들이 설립)",
+      "en": "Freedom of expression organization (founded by young activists in Jan 2018)"
+    },
+    "themes": {
+      "ko": [
+        "표현의 자유",
+        "언론자유 모니터링"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "월간 표현의 자유 보고서 발간(2026.3 기준 133개 타운십 통신 차단 집계 등). 군정 선거 기간 탄압 보고서, 2026.6 말 기준 수감 언론인 17명 집계. 2018 네덜란드 Human Rights Tulip Award",
+      "en": null
+    },
     "review": [
       "현지어명 추가 — 표기 확인 필요"
     ]
@@ -1314,12 +1530,21 @@
       }
     ],
     "contactNote": null,
-    "type": "비영리 (2016 설립)",
-    "themes": [
-      "청년 정책참여",
-      "시민교육"
-    ],
-    "activities": "13~30세 대상 민주 절차·시민참여 프로그램. Mobility Champions 4년차(2026.4), Digital Champions 등",
+    "type": {
+      "ko": "비영리 (2016 설립)",
+      "en": "Nonprofit (founded 2016)"
+    },
+    "themes": {
+      "ko": [
+        "청년 정책참여",
+        "시민교육"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "13~30세 대상 민주 절차·시민참여 프로그램. Mobility Champions 4년차(2026.4), Digital Champions 등",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1367,11 +1592,20 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "비영리 (2019 설립, 보팔)",
-    "themes": [
-      "여성 정치참여·대표성"
-    ],
-    "activities": "인도 최초 '정치 생태계 여성 인큐베이터·애그리게이터'. 여성 후보·정치 전문가 양성 프로그램, 2023 Netri Summit 개최와 정치 기회 플랫폼 Access Polity 출범",
+    "type": {
+      "ko": "비영리 (2019 설립, 보팔)",
+      "en": "Nonprofit (founded 2019, Bhopal)"
+    },
+    "themes": {
+      "ko": [
+        "여성 정치참여·대표성"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "인도 최초 '정치 생태계 여성 인큐베이터·애그리게이터'. 여성 후보·정치 전문가 양성 프로그램, 2023 Netri Summit 개최와 정치 기회 플랫폼 Access Polity 출범",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1435,12 +1669,21 @@
       }
     ],
     "contactNote": null,
-    "type": "청년 정책 플랫폼 (2018 설립)",
-    "themes": [
-      "청년 선거참여",
-      "공약 감시"
-    ],
-    "activities": "2026 총선 앞 소외 청년 선거참여 연구(UNDP). 2026.9 ActionAid와 '청년 공약 추적기' 출범",
+    "type": {
+      "ko": "청년 정책 플랫폼 (2018 설립)",
+      "en": "Youth policy platform (founded 2018)"
+    },
+    "themes": {
+      "ko": [
+        "청년 선거참여",
+        "공약 감시"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2026 총선 앞 소외 청년 선거참여 연구(UNDP). 2026.9 ActionAid와 '청년 공약 추적기' 출범",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1496,12 +1739,21 @@
       }
     ],
     "contactNote": null,
-    "type": "청년개발 NGO (1997 학생들이 설립)",
-    "themes": [
-      "청년 시민교육·리더십",
-      "청년정책"
-    ],
-    "activities": "Emerging Leaders Academy로 청년 108명에게 민주주의·시민참여 교육(2024). 펀자브·KP·신드 등 주정부 청년정책 수립 지원. 2026.1~3 분기 뉴스레터 발간",
+    "type": {
+      "ko": "청년개발 NGO (1997 학생들이 설립)",
+      "en": "Youth development NGO (founded by students in 1997)"
+    },
+    "themes": {
+      "ko": [
+        "청년 시민교육·리더십",
+        "청년정책"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "Emerging Leaders Academy로 청년 108명에게 민주주의·시민참여 교육(2024). 펀자브·KP·신드 등 주정부 청년정책 수립 지원. 2026.1~3 분기 뉴스레터 발간",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1557,12 +1809,21 @@
       }
     ],
     "contactNote": null,
-    "type": "청년 NGO (1999 설립)",
-    "themes": [
-      "청년·학생정치 강화",
-      "민주화"
-    ],
-    "activities": "2026.11 National Youth Conference 2026 공동 주최(77개 군 913명). 카트만두 선언 채택",
+    "type": {
+      "ko": "청년 NGO (1999 설립)",
+      "en": "Youth NGO (founded 1999)"
+    },
+    "themes": {
+      "ko": [
+        "청년·학생정치 강화",
+        "민주화"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2026.11 National Youth Conference 2026 공동 주최(77개 군 913명). 카트만두 선언 채택",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1626,12 +1887,21 @@
       }
     ],
     "contactNote": null,
-    "type": "비영리 (2011 설립)",
-    "themes": [
-      "청년 여성 정치리더십",
-      "페미니스트 리더십"
-    ],
-    "activities": "18~25세 대상 1년 과정 Young Women's Political Leadership Course 운영(2025/26 기수 2026.6 수료, 2026/27 기수 2026.9 시작). 지방정부 현장방문 포함",
+    "type": {
+      "ko": "비영리 (2011 설립)",
+      "en": "Nonprofit (founded 2011)"
+    },
+    "themes": {
+      "ko": [
+        "청년 여성 정치리더십",
+        "페미니스트 리더십"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "18~25세 대상 1년 과정 Young Women's Political Leadership Course 운영(2025/26 기수 2026.6 수료, 2026/27 기수 2026.9 시작). 지방정부 현장방문 포함",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1681,13 +1951,22 @@
       }
     ],
     "contactNote": null,
-    "type": "청년 NGO (2009 설립)",
-    "themes": [
-      "청년 시민참여",
-      "젠더평등",
-      "기후정의"
-    ],
-    "activities": "집행부 전원 16~29세로 구성. 2025~26 Plan International Nepal과 청년 캠페인 #UniteForResilience(기후정의·젠더평등) 진행",
+    "type": {
+      "ko": "청년 NGO (2009 설립)",
+      "en": "Youth NGO (founded 2009)"
+    },
+    "themes": {
+      "ko": [
+        "청년 시민참여",
+        "젠더평등",
+        "기후정의"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "집행부 전원 16~29세로 구성. 2025~26 Plan International Nepal과 청년 캠페인 #UniteForResilience(기후정의·젠더평등) 진행",
+      "en": null
+    },
     "review": [
       "현지어명 추가 — 표기 확인 필요"
     ]
@@ -1739,13 +2018,22 @@
       }
     ],
     "contactNote": null,
-    "type": "비영리 (2015 결성, 2020 등록)",
-    "themes": [
-      "청년 시민운동",
-      "반부패",
-      "재난구호"
-    ],
-    "activities": "2015 지진 구호로 시작. 2025.9 Gen Z 시위 당시 SNS로 시위 경로·안전수칙 공유하며 조직적으로 참여",
+    "type": {
+      "ko": "비영리 (2015 결성, 2020 등록)",
+      "en": "Nonprofit (formed 2015, registered 2020)"
+    },
+    "themes": {
+      "ko": [
+        "청년 시민운동",
+        "반부패",
+        "재난구호"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2015 지진 구호로 시작. 2025.9 Gen Z 시위 당시 SNS로 시위 경로·안전수칙 공유하며 조직적으로 참여",
+      "en": null
+    },
     "review": [
       "현지어명 추가 — 표기 확인 필요"
     ]
@@ -1790,12 +2078,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "비영리 (2015 설립)",
-    "themes": [
-      "청년·여성·소수자 정치참여",
-      "허위정보 대응"
-    ],
-    "activities": "선거기간 SNS 허위정보·혐오 모니터링(PAFFREL·선관위 협력). 선거자금 감시 도구 공동 개발. 2026.2 Global Network Initiative 회원 가입",
+    "type": {
+      "ko": "비영리 (2015 설립)",
+      "en": "Nonprofit (founded 2015)"
+    },
+    "themes": {
+      "ko": [
+        "청년·여성·소수자 정치참여",
+        "허위정보 대응"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "선거기간 SNS 허위정보·혐오 모니터링(PAFFREL·선관위 협력). 선거자금 감시 도구 공동 개발. 2026.2 Global Network Initiative 회원 가입",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1853,12 +2150,21 @@
       }
     ],
     "contactNote": null,
-    "type": "CSO (부탄 최초 등록 CSO)",
-    "themes": [
-      "청년 시민교육",
-      "여성 리더십"
-    ],
-    "activities": "학교 Media and Democracy Club, 청소년 서밋. 2026.9 Bhutan Democracy Forum 2026 개최",
+    "type": {
+      "ko": "CSO (부탄 최초 등록 CSO)",
+      "en": "CSO (Bhutan’s first registered CSO)"
+    },
+    "themes": {
+      "ko": [
+        "청년 시민교육",
+        "여성 리더십"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "학교 Media and Democracy Club, 청소년 서밋. 2026.9 Bhutan Democracy Forum 2026 개최",
+      "en": null
+    },
     "review": []
   },
   {
@@ -1897,12 +2203,21 @@
     "linkNote": null,
     "contacts": [],
     "contactNote": null,
-    "type": "청년주도 페미니스트 공공연합 (오시, 2014 설립)",
-    "themes": [
-      "청년 시민참여",
-      "성평등"
-    ],
-    "activities": "2026 '시민공간 축소 속 청년 시민참여' 전국 연구 보고서 발간",
+    "type": {
+      "ko": "청년주도 페미니스트 공공연합 (오시, 2014 설립)",
+      "en": "Youth-led feminist public union (Osh, founded 2014)"
+    },
+    "themes": {
+      "ko": [
+        "청년 시민참여",
+        "성평등"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2026 '시민공간 축소 속 청년 시민참여' 전국 연구 보고서 발간",
+      "en": null
+    },
     "review": [
       "현지어명 추가 — 표기 확인 필요"
     ]
@@ -1947,12 +2262,21 @@
       }
     ],
     "contactNote": null,
-    "type": "청년주도 지역 네트워크 (2009~)",
-    "themes": [
-      "시민공간",
-      "청년 인권·연대"
-    ],
-    "activities": "2026.2 자카르타 SEA Youth Summit 2026 주최(청년 리더 100명 이상)",
+    "type": {
+      "ko": "청년주도 지역 네트워크 (2009~)",
+      "en": "Youth-led regional network (since 2009)"
+    },
+    "themes": {
+      "ko": [
+        "시민공간",
+        "청년 인권·연대"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2026.2 자카르타 SEA Youth Summit 2026 주최(청년 리더 100명 이상)",
+      "en": null
+    },
     "review": []
   },
   {
@@ -2014,12 +2338,21 @@
       }
     ],
     "contactNote": null,
-    "type": "미국 501(c)(3) 비당파 NGO (2019.9 워싱턴DC 설립)",
-    "themes": [
-      "홍콩 민주주의·자치",
-      "초국가적 탄압 대응"
-    ],
-    "activities": "미 의회 대상 정책 옹호(홍콩 인권민주주의법·자치법 통과 로비), 홍콩 정치 자치 평가 연구, 첫 Hong Kong Summit 개최. 미 하원 중국특위 증언",
+    "type": {
+      "ko": "미국 501(c)(3) 비당파 NGO (2019.9 워싱턴DC 설립)",
+      "en": "US 501(c)(3) nonpartisan NGO (founded in Washington, DC, Sep 2019)"
+    },
+    "themes": {
+      "ko": [
+        "홍콩 민주주의·자치",
+        "초국가적 탄압 대응"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "미 의회 대상 정책 옹호(홍콩 인권민주주의법·자치법 통과 로비), 홍콩 정치 자치 평가 연구, 첫 Hong Kong Summit 개최. 미 하원 중국특위 증언",
+      "en": null
+    },
     "review": [
       "현지어명 추가 — 표기 확인 필요"
     ]
@@ -2075,12 +2408,21 @@
       }
     ],
     "contactNote": null,
-    "type": "영국 기반 NGO",
-    "themes": [
-      "홍콩 인권·자유",
-      "디아스포라 청년 정치참여"
-    ],
-    "activities": "Youth Initiative Programme(영국·미국·캐나다)으로 디아스포라 청년에게 시민교육·의회 옹호 훈련. 2026.9 워싱턴DC 청년 훈련 컨퍼런스, 2026.10 영국 워크숍. 초국가적 탄압 조사 보고서 발간",
+    "type": {
+      "ko": "영국 기반 NGO",
+      "en": "UK-based NGO"
+    },
+    "themes": {
+      "ko": [
+        "홍콩 인권·자유",
+        "디아스포라 청년 정치참여"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "Youth Initiative Programme(영국·미국·캐나다)으로 디아스포라 청년에게 시민교육·의회 옹호 훈련. 2026.9 워싱턴DC 청년 훈련 컨퍼런스, 2026.10 영국 워크숍. 초국가적 탄압 조사 보고서 발간",
+      "en": null
+    },
     "review": [
       "현지어명 추가 — 표기 확인 필요"
     ]
@@ -2144,12 +2486,21 @@
       }
     ],
     "contactNote": null,
-    "type": "글로벌 풀뿌리 네트워크 (1994 뉴욕 설립)",
-    "themes": [
-      "티베트 인권·자유",
-      "비폭력 직접행동"
-    ],
-    "activities": "2026.7 뉴욕 UN 본부 앞 봉쇄 시위(참여 활동가 19~28세). 2026.5 중서부·서부 지역 컨퍼런스. Tibet Lobby Day 2026 공동 참여",
+    "type": {
+      "ko": "글로벌 풀뿌리 네트워크 (1994 뉴욕 설립)",
+      "en": "Global grassroots network (founded in New York, 1994)"
+    },
+    "themes": {
+      "ko": [
+        "티베트 인권·자유",
+        "비폭력 직접행동"
+      ],
+      "en": []
+    },
+    "activities": {
+      "ko": "2026.7 뉴욕 UN 본부 앞 봉쇄 시위(참여 활동가 19~28세). 2026.5 중서부·서부 지역 컨퍼런스. Tibet Lobby Day 2026 공동 참여",
+      "en": null
+    },
     "review": []
   }
 ]
