@@ -4,6 +4,8 @@ import '../../styles/fonts.css';
 import '../../design/soople.css';
 import '../../styles/base.css';
 import favicon from '../../assets/favicon.svg';
+import shareEn from '../../assets/share-en.png';
+import shareKo from '../../assets/share-ko.png';
 import Network from '../network/Network.tsx';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
@@ -12,6 +14,7 @@ import { messages, pagePath, type Lang } from '../../i18n/messages.ts';
 
 const { lang } = Astro.props as { lang: Lang };
 const t = messages[lang];
+const share = { en: shareEn, ko: shareKo }[lang];
 ---
 
 <!doctype html>
@@ -22,9 +25,23 @@ const t = messages[lang];
     <link rel="icon" type="image/svg+xml" href={favicon.src} />
     <title>{t.title}</title>
     <meta name="description" content={t.description} />
+    {/* Link previews (KakaoTalk, Slack, X, …) need full addresses, so these wait for a site address too. */}
     {
-      Astro.site &&
-        (['en', 'ko'] as const).map((code) => <link rel="alternate" hreflang={code} href={new URL(pagePath(code), Astro.site)} />)
+      Astro.site && (
+        <>
+          {(['en', 'ko'] as const).map((code) => <link rel="alternate" hreflang={code} href={new URL(pagePath(code), Astro.site)} />)}
+          <meta property="og:type" content="website" />
+          <meta property="og:url" content={new URL(pagePath(lang), Astro.site)} />
+          <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
+          <meta property="og:title" content={t.title} />
+          <meta property="og:description" content={t.description} />
+          <meta property="og:image" content={new URL(share.src, Astro.site)} />
+          <meta property="og:image:width" content={String(share.width)} />
+          <meta property="og:image:height" content={String(share.height)} />
+          <meta property="og:image:alt" content={t.title} />
+          <meta name="twitter:card" content="summary_large_image" />
+        </>
+      )
     }
     {/* Switching language swaps the text in place instead of reloading the page. */}
     <ClientRouter />

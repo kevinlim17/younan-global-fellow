@@ -28,7 +28,7 @@ Node 22.18+ (runs `tools/check-base.ts` with Node's built-in TypeScript support)
 | `src/globe/geo.ts` | Natural Earth land dots and borders (generated, do not edit) |
 | `src/styles/` | One stylesheet per part; shared colours and spacing in `base.css` |
 | `src/design/` | Soople System components and CSS |
-| `src/assets/` | NanumSquare Neo fonts, logo, favicon |
+| `src/assets/` | NanumSquare Neo fonts, logo, favicon, and the link-preview images `share-en.png` / `share-ko.png` (1200 × 630) |
 | `data/organizations.json` | The organizations shown on the globe |
 | `tools/check-base.ts` | Subpath URL check |
 | `tools/build-land.ts` | Regenerates the land dots in `geo.ts` |
