@@ -11,6 +11,8 @@
 
 .yn-nav { display: flex; flex-wrap: wrap; gap: 8px 28px; font-size: 14px; line-height: 20px; font-weight: 700; }
 .yn-nav a { padding: 2px; text-decoration: none; }
+/* Pages that don't exist yet: barely darker than the background. */
+.yn-nav a[aria-disabled='true'] { color: #c9c8cf; cursor: default; }
 .yn-nav a[aria-current='page'] { background: linear-gradient(transparent 58%, var(--glow) 58%); }
 
 /* "About YOUNAN" submenu */

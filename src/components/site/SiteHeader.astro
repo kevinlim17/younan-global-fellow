@@ -16,8 +16,9 @@ const home = import.meta.env.BASE_URL;
     <nav class="yn-nav" aria-label="Main">
       <AboutMenu />
       <a href={home} aria-current="page">Mapping</a>
-      <a href="#">Program</a>
-      <a href="#">Get involved</a>
+      {/* Not built yet: give them an href and drop aria-disabled once the pages exist. */}
+      <a role="link" aria-disabled="true">Program</a>
+      <a role="link" aria-disabled="true">Get involved</a>
     </nav>
   </header>
 </div>
