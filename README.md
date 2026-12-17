@@ -72,3 +72,13 @@ from `actions/configure-pages`, so nothing needs to change when the repo is rena
 
 With `SITE_DOMAIN` set, the build uses base `/`, site `https://<SITE_DOMAIN>`, and writes `dist/CNAME`.
 Locally: `SITE_DOMAIN=network.example.org npm run build`.
+
+## License
+
+The source code is under the [MIT License](LICENSE). It does not cover:
+
+- `data/`: information about the organizations, including their contacts; no license is granted
+- `src/assets/younan-logo.png`, `favicon.svg`, `share-en.png`, `share-ko.png`: Younan's name and branding; all rights reserved
+- `src/assets/fonts/`: NanumSquare Neo, © NAVER Corp., [SIL Open Font License 1.1](src/assets/fonts/OFL.txt)
+
+Other third-party work and its licenses are listed under "Open source & data" in the site footer (`src/components/site/OpenSource.astro`).
