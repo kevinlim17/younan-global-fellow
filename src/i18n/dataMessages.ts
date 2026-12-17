@@ -4,7 +4,8 @@ import type { Lang } from './messages.ts';
 
 const en = {
   title: 'Organization data',
-  intro: 'View and edit the organizations shown on the globe. Edits stay in this browser until you export them.',
+  /** A line break in it shows as one. */
+  intro: 'View and edit the organizations shown on the globe.\nEdits stay in this browser until you export them.',
 
   lock: {
     label: 'Password',
@@ -16,11 +17,11 @@ const en = {
   },
 
   search: 'Search',
-  searchHint: 'Name, person, theme… in English or Korean',
+  searchHint: 'Search name, person or theme',
   country: 'Country or region',
   allCountries: 'All countries & regions',
   scope: 'Scope',
-  columns: { name: 'Name', country: 'Country', scope: 'Scope', type: 'Type', status: 'Status' },
+  columns: { name: 'Name', country: 'Country', scope: 'Scope', status: 'Status' },
   status: { new: 'New', edited: 'Edited', problem: 'Needs fixing' },
   shown: (shown: number, all: number) => `Showing ${shown} of ${all}`,
   noMatch: 'No organization matches.',
@@ -34,8 +35,7 @@ const en = {
   back: 'Back to the list',
   unnamed: '(no name)',
 
-  changes: (edited: number, added: number, deleted: number) => `Edited ${edited} · Added ${added} · Deleted ${deleted}`,
-  noChanges: 'No edits',
+  changes: { label: 'Your edits', none: 'None', edited: 'Edited', added: 'Added', deleted: 'Deleted' },
   saveFailed: 'This browser could not save your edits. Export them before closing the page.',
   exported: 'Downloaded organizations.json. To publish it, replace data/organizations.json in the repository with this file, then commit and push to main.',
   blocked: 'Fix these before exporting:',
@@ -118,7 +118,7 @@ const en = {
 
 const ko: typeof en = {
   title: '단체 데이터',
-  intro: '지구본에 표시되는 단체 정보를 보고 편집합니다. 편집한 내용은 Export하기 전까지 이 브라우저에만 남습니다.',
+  intro: '지구본에 표시되는 단체 정보를 보고 편집합니다.\n편집한 내용은 Export하기 전까지 이 브라우저에만 남습니다.',
 
   lock: {
     label: '비밀번호',
@@ -130,11 +130,11 @@ const ko: typeof en = {
   },
 
   search: '검색',
-  searchHint: '단체명, 대표자, 테마 (한국어·영어)',
+  searchHint: '단체명, 대표자, 테마 검색',
   country: '국가·지역',
   allCountries: '모든 국가·지역',
   scope: '활동 범위',
-  columns: { name: '단체명', country: '국가·지역', scope: '활동 범위', type: '유형', status: '상태' },
+  columns: { name: '단체명', country: '국가·지역', scope: '활동 범위', status: '상태' },
   status: { new: '추가됨', edited: '수정됨', problem: '확인 필요' },
   shown: (shown, all) => `${all}곳 중 ${shown}곳 표시`,
   noMatch: '조건에 맞는 단체가 없습니다.',
@@ -148,8 +148,7 @@ const ko: typeof en = {
   back: '목록으로',
   unnamed: '(이름 없음)',
 
-  changes: (edited, added, deleted) => `수정 ${edited} · 추가 ${added} · 삭제 ${deleted}`,
-  noChanges: '편집한 내용 없음',
+  changes: { label: '편집 현황', none: '없음', edited: '수정', added: '추가', deleted: '삭제' },
   saveFailed: '이 브라우저에 편집 내용을 저장하지 못했습니다. 페이지를 닫기 전에 Export하세요.',
   exported: 'organizations.json을 내려받았습니다. 사이트에 반영하려면 저장소의 data/organizations.json을 이 파일로 교체한 뒤 커밋하고 main에 푸시하세요.',
   blocked: 'Export하기 전에 다음 항목을 고쳐 주세요.',

@@ -3,7 +3,7 @@ import { loadDraft, saveDraft } from '../../data/draft.ts';
 import { newOrg, serialize, slugFor } from '../../data/edit.ts';
 import type { Org } from '../../data/types.ts';
 import { findProblems } from '../../data/validate.ts';
-import { Button } from '../../design/index.tsx';
+import { Button, Tag } from '../../design/index.tsx';
 import { useLang } from '../../i18n/context.ts';
 import { dataMessages, fieldLabel } from '../../i18n/dataMessages.ts';
 import OrgForm from './OrgForm.tsx';
@@ -25,8 +25,17 @@ function download(text: string) {
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
+/** Moves to a field of the open form, opening the topic it is in. */
+function showField(path: string) {
+  const field = document.querySelector<HTMLElement>(`[data-path="${path}"]`);
+  const topic = field?.closest('details');
+  if (topic) topic.open = true;
+  field?.focus({ preventScroll: true });
+  field?.scrollIntoView({ block: 'center' });
+}
+
 /** List, form, draft and export. */
-export default function Editor({ published }: { published: Org[] }) {
+export default function Editor({ published, flags }: { published: Org[]; flags: Record<string, string> }) {
   const { lang } = useLang();
   const t = dataMessages[lang];
   const publishedText = useMemo(() => serialize(published), [published]);
@@ -41,6 +50,7 @@ export default function Editor({ published }: { published: Org[] }) {
   const [exportState, setExportState] = useState<'none' | 'done' | 'blocked'>('none');
   const listScroll = useRef(0);
   const lastOpenId = useRef<number | null>(null);
+  const fieldToShow = useRef<string | null>(null);
 
   const problems = useMemo(() => findProblems(orgs), [orgs]);
   const isNew = (org: Org) => !publishedById.has(org.id);
@@ -64,6 +74,8 @@ export default function Editor({ published }: { published: Org[] }) {
       const heading = document.getElementById('yn-org-heading');
       heading?.focus({ preventScroll: true });
       heading?.scrollIntoView({ block: 'nearest' });
+      if (fieldToShow.current) showField(fieldToShow.current);
+      fieldToShow.current = null;
     } else if (lastOpenId.current !== null) {
       window.scrollTo({ top: listScroll.current, behavior: 'instant' });
       document.getElementById(`yn-row-${lastOpenId.current}`)?.focus({ preventScroll: true });
@@ -73,6 +85,13 @@ export default function Editor({ published }: { published: Org[] }) {
   function open(id: number) {
     if (openId === null) listScroll.current = window.scrollY;
     setOpenId(id);
+  }
+
+  /** Opens the organization at the field with the problem. */
+  function openAt(id: number, path: string) {
+    if (id === openId) return showField(path);
+    fieldToShow.current = path;
+    open(id);
   }
 
   function change(next: Org[]) {
@@ -110,25 +129,47 @@ export default function Editor({ published }: { published: Org[] }) {
     setExportState('done');
   }
 
+  const tagsOf = (org: Org) => (
+    <>
+      {isNew(org) && <Tag className="is-new">{t.status.new}</Tag>}
+      {isEdited(org) && <Tag className="is-edited">{t.status.edited}</Tag>}
+      {problems.some(({ id }) => id === org.id) && <Tag className="is-problem">{t.status.problem}</Tag>}
+    </>
+  );
+
+  const changes = (
+    <p className="yn-data-changes" role="status">
+      <b>{t.changes.label}</b>
+      {changeCount === 0 && <span className="yn-muted">{t.changes.none}</span>}
+      {Object.entries({ edited, added, deleted }).map(([kind, count]) => count > 0 && <Tag key={kind}>{t.changes[kind as 'edited']} {count}</Tag>)}
+    </p>
+  );
+
   if (isOutdated) {
     return (
-      <section className="yn-data-notice" role="alert">
-        <h2>{t.conflict.title}</h2>
-        <p>{t.conflict.text}</p>
-        <p className="yn-muted">{t.changes(edited, added, deleted)}</p>
-        <div className="yn-data-actions">
-          <Button variant="primary" onClick={() => setIsOutdated(false)}>{t.conflict.keep}</Button>
-          <Button onClick={loadPublished}>{t.conflict.load}</Button>
-        </div>
-      </section>
+      <>
+        <h1>{t.title}</h1>
+        <section className="yn-data-notice" role="alert">
+          <h2>{t.conflict.title}</h2>
+          <p>{t.conflict.text}</p>
+          {changes}
+          <div className="yn-data-actions">
+            <Button variant="primary" onClick={() => setIsOutdated(false)}>{t.conflict.keep}</Button>
+            <Button onClick={loadPublished}>{t.conflict.load}</Button>
+          </div>
+        </section>
+      </>
     );
   }
 
   return (
     <>
-      <p className="yn-data-intro">{t.intro}</p>
-      <div className="yn-data-bar">
-        <p className="yn-data-changes" role="status">{changeCount ? t.changes(edited, added, deleted) : t.noChanges}</p>
+      <div className="yn-data-head">
+        <div>
+          <h1>{t.title}</h1>
+          <p>{t.intro}</p>
+          {changes}
+        </div>
         <div className="yn-data-actions">
           <Button onClick={() => window.confirm(t.confirmReset(changeCount)) && loadPublished()} disabled={!changeCount}>{t.reset}</Button>
           <Button onClick={add}>{t.add}</Button>
@@ -145,7 +186,7 @@ export default function Editor({ published }: { published: Org[] }) {
           <ul>
             {problems.map(({ id, path, kind }) => (
               <li key={`${id} ${path} ${kind}`}>
-                <button type="button" className="yn-data-link" onClick={() => open(id)}>{nameOf(id)}</button> · {fieldLabel(t, path)}: {t.problems[kind]}
+                <button type="button" className="yn-data-link" onClick={() => openAt(id, path)}>{nameOf(id)}</button> · {fieldLabel(t, path)}: {t.problems[kind]}
               </li>
             ))}
           </ul>
@@ -157,6 +198,7 @@ export default function Editor({ published }: { published: Org[] }) {
           key={openOrg.id}
           org={openOrg}
           problems={problems.filter(({ id }) => id === openOrg.id)}
+          tags={tagsOf(openOrg)}
           onChange={changeOrg}
           onDelete={() => remove(openOrg)}
           onBack={() => setOpenId(null)}
@@ -164,13 +206,11 @@ export default function Editor({ published }: { published: Org[] }) {
       ) : (
         <OrgTable
           orgs={orgs}
+          flags={flags}
           filter={filter}
           onFilter={setFilter}
           onOpen={open}
-          statusOf={(org) => [
-            ...(isNew(org) ? [t.status.new] : isEdited(org) ? [t.status.edited] : []),
-            ...(problems.some(({ id }) => id === org.id) ? [t.status.problem] : []),
-          ]}
+          tagsOf={tagsOf}
         />
       )}
     </>

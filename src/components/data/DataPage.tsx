@@ -15,7 +15,7 @@ const UNLOCKED = 'yn-data-unlocked';
 const isUnlocked = () => storedPassword.hash !== '' && sessionStorage.getItem(UNLOCKED) === storedPassword.hash;
 
 /** The data page: asks for the password, then loads the data into the editor. */
-export default function DataPage({ lang }: { lang: Lang }) {
+export default function DataPage({ lang, flags }: { lang: Lang; flags: Record<string, string> }) {
   const t = dataMessages[lang];
   const [unlocked, setUnlocked] = useState(isUnlocked);
   const [published, setPublished] = useState<Org[] | null>(null);
@@ -34,10 +34,10 @@ export default function DataPage({ lang }: { lang: Lang }) {
   return (
     <LangContext value={lang}>
       <main className="yn-data">
-        <h1>{t.title}</h1>
+        {!published && <h1>{t.title}</h1>}
         {!unlocked && <Lock lang={lang} onUnlock={unlock} />}
         {hasFailed && <p role="alert">{t.lock.failed}</p>}
-        {published && <Editor published={published} />}
+        {published && <Editor published={published} flags={flags} />}
       </main>
     </LangContext>
   );

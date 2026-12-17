@@ -1,19 +1,22 @@
+import type { ReactNode } from 'react';
 import { COUNTRIES, countryKey } from '../../data/countries.ts';
 import { ORG_SCOPES, type Org } from '../../data/types.ts';
 import { Chip, Tag } from '../../design/index.tsx';
 import { useLang } from '../../i18n/context.ts';
 import { dataMessages } from '../../i18n/dataMessages.ts';
-import { EMPTY, namesIn } from '../../i18n/text.ts';
+import { namesIn } from '../../i18n/text.ts';
 
 export const NO_FILTER = { query: '', country: '', scope: 'all' };
 type Filter = typeof NO_FILTER;
 
 interface Props {
   orgs: Org[];
+  /** Flag images by ISO code, from globe/flags.ts. */
+  flags: Record<string, string>;
   filter: Filter;
   onFilter: (filter: Filter) => void;
   onOpen: (id: number) => void;
-  statusOf: (org: Org) => string[];
+  tagsOf: (org: Org) => ReactNode;
 }
 
 const normal = (text: string) => text.normalize('NFC').toLowerCase();
@@ -27,7 +30,7 @@ const searchText = ({ name, aliases, country, type, themes, representatives }: O
     ].join('\n'),
   );
 
-export default function OrgTable({ orgs, filter, onFilter, onOpen, statusOf }: Props) {
+export default function OrgTable({ orgs, flags, filter, onFilter, onOpen, tagsOf }: Props) {
   const { lang, t: site } = useLang();
   const t = dataMessages[lang];
   const query = normal(filter.query.trim());
@@ -38,17 +41,17 @@ export default function OrgTable({ orgs, filter, onFilter, onOpen, statusOf }: P
   return (
     <>
       <div className="yn-data-filters" role="search">
-        <label>
-          <span className="yn-label">{t.search}</span>
-          <input type="search" value={filter.query} placeholder={t.searchHint} onChange={(event) => onFilter({ ...filter, query: event.target.value })} />
-        </label>
-        <label>
-          <span className="yn-label">{t.country}</span>
-          <select value={filter.country} onChange={(event) => onFilter({ ...filter, country: event.target.value })}>
-            <option value="">{t.allCountries}</option>
-            {COUNTRIES.map((country) => <option key={countryKey(country)} value={countryKey(country)}>{country[lang]}</option>)}
-          </select>
-        </label>
+        <input
+          type="search"
+          aria-label={t.search}
+          placeholder={t.searchHint}
+          value={filter.query}
+          onChange={(event) => onFilter({ ...filter, query: event.target.value })}
+        />
+        <select aria-label={t.country} value={filter.country} onChange={(event) => onFilter({ ...filter, country: event.target.value })}>
+          <option value="">{t.allCountries}</option>
+          {COUNTRIES.map((country) => <option key={countryKey(country)} value={countryKey(country)}>{country[lang]}</option>)}
+        </select>
         <div role="group" aria-label={t.scope} className="yn-data-scopes">
           {['all', ...ORG_SCOPES].map((scope) => (
             <Chip
@@ -63,7 +66,7 @@ export default function OrgTable({ orgs, filter, onFilter, onOpen, statusOf }: P
         </div>
       </div>
 
-      <p className="yn-label" role="status">{shown.length ? t.shown(shown.length, orgs.length) : t.noMatch}</p>
+      <p className="yn-label yn-data-count" role="status">{shown.length ? t.shown(shown.length, orgs.length) : t.noMatch}</p>
       {shown.length > 0 && (
         <div className="yn-data-table">
           <table>
@@ -77,13 +80,15 @@ export default function OrgTable({ orgs, filter, onFilter, onOpen, statusOf }: P
                   // The button is the control for keyboards and screen readers; the rest of the row is only a larger target for the mouse.
                   <tr key={org.id} onClick={() => onOpen(org.id)}>
                     <th scope="row">
-                      <button type="button" id={`yn-row-${org.id}`} className="yn-data-link">{mainName || t.unnamed}</button>
+                      <button type="button" id={`yn-row-${org.id}`} className="yn-data-name">{mainName || t.unnamed}</button>
                       {otherName && <span className="yn-muted">{otherName}</span>}
                     </th>
-                    <td>{org.country[lang]}</td>
-                    <td>{site.scopes[org.scope]}</td>
-                    <td>{org.type[lang] ?? EMPTY}</td>
-                    <td><div className="so-tags">{statusOf(org).map((status) => <Tag key={status}>{status}</Tag>)}</div></td>
+                    <td>
+                      {flags[org.country.code ?? ''] ? <img src={flags[org.country.code ?? '']} alt="" /> : <i />}
+                      {org.country[lang]}
+                    </td>
+                    <td><Tag className={org.scope === 'national' ? undefined : 'is-dashed'}>{site.scopes[org.scope]}</Tag></td>
+                    <td><div className="so-tags">{tagsOf(org)}</div></td>
                   </tr>
                 );
               })}

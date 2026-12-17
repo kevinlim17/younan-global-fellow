@@ -23,14 +23,14 @@ interface FieldProps {
 }
 
 /** Label, hint and problems around a control; `children` gets the attributes that tie them together. */
-function Field({ path, hint, children }: FieldProps & { children: (props: { id: string; 'aria-invalid': boolean; 'aria-describedby': string }) => ReactNode }) {
+function Field({ path, hint, children }: FieldProps & { children: (props: { id: string; 'data-path': string; 'aria-invalid': boolean; 'aria-describedby': string }) => ReactNode }) {
   const { problems, t } = useForm();
   const id = useId();
   const own = problems.filter((problem) => problem.path === path);
   return (
     <div className="yn-data-field">
       <label htmlFor={id}>{fieldLabel(t, path)}</label>
-      {children({ id, 'aria-invalid': own.length > 0, 'aria-describedby': `${id}-about` })}
+      {children({ id, 'data-path': path, 'aria-invalid': own.length > 0, 'aria-describedby': `${id}-about` })}
       <p id={`${id}-about`}>
         {own.map(({ kind }) => <span key={kind} className="yn-data-error">{t.problems[kind]}</span>)}
         {hint && <span className="yn-muted">{hint}</span>}
