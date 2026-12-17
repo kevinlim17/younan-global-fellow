@@ -1,7 +1,7 @@
-import type ORGS from '../../data/organizations.json';
+import type { Org } from '../data/types.ts';
 
-export type Org = (typeof ORGS)[number];
-export type Scope = 'all' | 'national' | 'regional' | 'diaspora';
+export type { Org };
+export type Scope = 'all' | Org['scope'];
 
 /** [latitude, longitude] in degrees. */
 export type LatLon = [number, number];

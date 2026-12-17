@@ -61,6 +61,7 @@ const en = {
     usedFor: 'Used for',
     license: 'License',
     publicDomain: 'Public domain',
+    viewData: 'View and edit the organization data (password required)',
     uses: {
       naturalEarth: 'Country borders and land on the globe (1:50m)',
       worldAtlas: 'TopoJSON copy of Natural Earth that the globe data was built from',
@@ -131,6 +132,7 @@ const ko: typeof en = {
     usedFor: '용도',
     license: '라이선스',
     publicDomain: '퍼블릭 도메인',
+    viewData: '단체 데이터 보기 및 편집 (비밀번호 필요)',
     uses: {
       naturalEarth: '지구본의 국경 및 육지 표현 (1:50m)',
       worldAtlas: '지구본 데이터를 만드는 데 사용한 Natural Earth의 TopoJSON 사본',
@@ -145,5 +147,6 @@ const ko: typeof en = {
 
 export const messages: Record<Lang, typeof en> = { en, ko };
 
-/** Address of a language's page: English at the base, Korean under ko/. */
-export const pagePath = (lang: Lang) => `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang === 'en' ? '' : `${lang}/`}`;
+/** Address of a page in a language: English at the base, Korean under ko/. `path` is e.g. 'data/'. */
+export const pagePath = (lang: Lang, path = '') =>
+  `${import.meta.env.BASE_URL.replace(/\/$/, '')}/${lang === 'en' ? '' : `${lang}/`}${path}`;

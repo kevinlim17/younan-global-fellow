@@ -2,10 +2,13 @@
   "name": "younan-global-fellow",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro check && astro build",
+    "build": "node tools/check-data.ts && astro check && astro build",
     "preview": "astro preview",
     "check:base": "node tools/check-base.ts",
     "check": "astro check",
+    "check:data": "node tools/check-data.ts",
+    "test": "node --test tools/data.test.ts",
+    "set-password": "node tools/set-password.ts",
     "build:land": "node tools/build-land.ts"
   },
   "dependencies": {

@@ -1,4 +1,5 @@
 ---
+// What every page shares: head, header and footer. The main part goes in the slot.
 import { ClientRouter } from 'astro:transitions';
 import '../../styles/fonts.css';
 import '../../design/soople.css';
@@ -6,13 +7,20 @@ import '../../styles/base.css';
 import favicon from '../../assets/favicon.svg';
 import shareEn from '../../assets/share-en.png';
 import shareKo from '../../assets/share-ko.png';
-import Network from '../network/Network.tsx';
 import SiteFooter from './SiteFooter.astro';
 import SiteHeader from './SiteHeader.astro';
-import { flags } from '../../globe/flags.ts';
 import { messages, pagePath, type Lang } from '../../i18n/messages.ts';
 
-const { lang } = Astro.props as { lang: Lang };
+interface Props {
+  lang: Lang;
+  /** Address after the language, e.g. 'data/'; the home page has none. */
+  path?: string;
+  /** Title of the page, put before the name of the site. */
+  title?: string;
+  /** Keeps the page out of search results and link previews. */
+  isHidden?: boolean;
+}
+const { lang, path = '', title, isHidden = false } = Astro.props;
 const t = messages[lang];
 const share = { en: shareEn, ko: shareKo }[lang];
 ---
@@ -23,15 +31,15 @@ const share = { en: shareEn, ko: shareKo }[lang];
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <link rel="icon" type="image/svg+xml" href={favicon.src} />
-    <title>{t.title}</title>
-    <meta name="description" content={t.description} />
+    <title>{title ? `${title} · ${t.title}` : t.title}</title>
+    {isHidden ? <meta name="robots" content="noindex" /> : <meta name="description" content={t.description} />}
     {/* Link previews (KakaoTalk, Slack, X, …) need full addresses, so these wait for a site address too. */}
     {
-      Astro.site && (
+      Astro.site && !isHidden && (
         <>
-          {(['en', 'ko'] as const).map((code) => <link rel="alternate" hreflang={code} href={new URL(pagePath(code), Astro.site)} />)}
+          {(['en', 'ko'] as const).map((code) => <link rel="alternate" hreflang={code} href={new URL(pagePath(code, path), Astro.site)} />)}
           <meta property="og:type" content="website" />
-          <meta property="og:url" content={new URL(pagePath(lang), Astro.site)} />
+          <meta property="og:url" content={new URL(pagePath(lang, path), Astro.site)} />
           <meta property="og:locale" content={lang === 'ko' ? 'ko_KR' : 'en_US'} />
           <meta property="og:title" content={t.title} />
           <meta property="og:description" content={t.description} />
@@ -48,8 +56,8 @@ const share = { en: shareEn, ko: shareKo }[lang];
   </head>
   <body>
     <div class="yn-page">
-      <SiteHeader lang={lang} />
-      <Network client:load transition:persist="network" lang={lang} flags={flags} />
+      <SiteHeader lang={lang} path={path} />
+      <slot />
       <SiteFooter lang={lang} />
     </div>
   </body>

@@ -54,7 +54,7 @@ export function contactLines(org: Org, lang: Lang) {
 
 /** Website and social links. */
 export function webLinks({ links }: Org, lang: Lang) {
-  const others = links.others as { url: string; label: string | null }[];
+  const others = links.others;
   return [
     { label: messages[lang].org.website, url: links.website },
     { label: 'Instagram', url: links.instagram },

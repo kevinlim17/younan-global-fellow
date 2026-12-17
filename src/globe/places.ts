@@ -1,10 +1,10 @@
-import ORGS from '../../data/organizations.json';
+import { ORGS } from '../data/organizations.ts';
 import { BORDERS, borderCentre } from './land.ts';
 import type { Arc, LatLon, Org, Place, Scope, ShownPlace } from './types.ts';
 
 const SCOPES: Scope[] = ['all', 'national', 'regional', 'diaspora'];
 
-/** Pin position per place: [lat, lon, nudge x px, nudge y px]. Key = ISO code, or country.en when the code is null. */
+/** Pin position per place: [lat, lon, nudge x px, nudge y px]. Key = ISO code, or country.en when the code is null. Names are in data/countries.ts. */
 const PLACE_POS: Record<string, [number, number, number?, number?]> = {
   KR: [36.4, 127.9],
   JP: [36.5, 138.5],
@@ -91,7 +91,7 @@ export const SCOPE_OPTIONS = SCOPES.map((scope) => ({
 export const hasNoNationalOrgs = (place: ShownPlace) => place.shown.every((org) => org.scope !== 'national');
 
 export function basePosition(org: Org): LatLon | null {
-  return org.base && (BASE_POS[org.base.code] ?? borderCentre(org.base.code));
+  return org.base && (BASE_POS[org.base.code ?? ''] ?? borderCentre(org.base.code));
 }
 
 /** Lines from home base to place, for those of the organizations that work from abroad. */
