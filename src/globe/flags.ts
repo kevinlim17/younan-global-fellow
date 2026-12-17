@@ -1,6 +1,6 @@
 // Import this from .astro files only: it runs at build time, so the page gets just the flags it needs.
 import * as SVGS from 'country-flag-icons/string/3x2';
-import ORGS from '../../data/organizations.json';
+import { ORGS } from '../data/organizations.ts';
 
 const svgs: Record<string, string> = { ...SVGS };
 

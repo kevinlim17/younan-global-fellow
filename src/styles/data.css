@@ -1,0 +1,54 @@
+/* Data page: password, list of organizations, and the form of one. */
+.yn-data { box-sizing: border-box; max-width: var(--page-width); min-height: 60vh; margin: 0 auto; padding: var(--title-gap) var(--inset); font-size: 14px; line-height: 22px; }
+.yn-data h1 { margin: 0 0 12px; font-size: 32px; line-height: 42px; font-weight: 900; }
+.yn-data-intro { margin: 0 0 20px; }
+.yn-data-error { color: #a8122a; font-weight: 700; }
+
+.yn-data :is(input, select, textarea) {
+  box-sizing: border-box; width: 100%; padding: 9px 12px; border: 2px solid var(--ink); border-radius: 12px;
+  background: #fff; color: var(--ink); font: inherit; font-size: 16px; /* smaller text makes iOS zoom in */
+}
+.yn-data textarea { resize: vertical; }
+.yn-data [aria-invalid='true'] { border-color: #a8122a; }
+.yn-data :is(input, select, textarea, .yn-data-link):focus-visible { outline: 3px solid var(--ink); outline-offset: 2px; }
+.yn-data-link { padding: 0; border: 0; border-radius: 4px; background: none; color: var(--ink); font: inherit; font-weight: 700; text-align: left; text-decoration: underline; cursor: pointer; }
+
+.yn-data-lock { max-width: 420px; }
+.yn-data-lock label { font-weight: 700; }
+.yn-data-lock div { display: flex; gap: 8px; margin: 6px 0; }
+.yn-data-lock .so-btn { flex: none; }
+
+.yn-data-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; }
+.yn-data-changes { margin: 0; font-weight: 700; }
+.yn-data-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.yn-data-notice { max-width: 760px; margin: 16px 0 0; padding: 14px 18px; border: 2px solid var(--ink); border-radius: 16px; background: var(--glow); }
+.yn-data-notice h2 { margin: 0 0 6px; font-size: 16px; line-height: 24px; }
+.yn-data-notice ul { margin: 0; padding-left: 20px; }
+
+/* ---- List ---- */
+
+.yn-data-filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: 12px 16px; margin: 24px 0 12px; }
+.yn-data-filters label { flex: 1 1 220px; max-width: 360px; }
+.yn-data-scopes { display: flex; flex-wrap: wrap; gap: 8px; }
+.yn-data-table { margin-top: 8px; overflow-x: auto; border: 3px solid var(--ink); border-radius: 24px; }
+.yn-data-table table { width: 100%; min-width: 720px; border-collapse: collapse; }
+.yn-data-table :is(th, td) { padding: 10px 16px; text-align: left; vertical-align: top; }
+.yn-data-table thead { background: var(--sky-soft); }
+.yn-data-table tbody tr { border-top: 1px solid var(--hairline); cursor: pointer; }
+.yn-data-table tbody tr:hover { background: var(--sky-soft); }
+.yn-data-table tbody th { width: 38%; font-weight: 400; }
+.yn-data-table tbody th span { display: block; }
+
+/* ---- Form ---- */
+
+.yn-data-form { margin-top: 24px; padding-top: 24px; border-top: 1px solid var(--hairline); }
+.yn-data-form h2 { margin: 20px 0 0; font-size: 24px; line-height: 32px; font-weight: 800; outline: none; scroll-margin-top: 80px; }
+.yn-data-form h3 { margin: 32px 0 0; font-size: 18px; line-height: 26px; font-weight: 800; }
+.yn-data-form p { margin: 0; }
+.yn-data-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px 20px; margin-top: 12px; }
+.yn-data-field { min-width: 0; }
+.yn-data-field label { display: block; margin-bottom: 4px; font-weight: 700; }
+.yn-data-field p span { display: block; font-size: 12px; line-height: 18px; }
+.yn-data-rows { grid-column: 1 / -1; }
+.yn-data-rows fieldset { min-width: 0; margin: 0 0 14px; padding: 4px 16px 14px; border: 2px solid var(--hairline); border-radius: 16px; }
+.yn-data-rows legend { padding: 0 6px; font-weight: 700; }

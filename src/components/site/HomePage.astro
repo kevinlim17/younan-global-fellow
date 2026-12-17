@@ -1,0 +1,12 @@
+---
+import Network from '../network/Network.tsx';
+import Page from './Page.astro';
+import { flags } from '../../globe/flags.ts';
+import type { Lang } from '../../i18n/messages.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Page lang={lang}>
+  <Network client:load transition:persist="network" lang={lang} flags={flags} />
+</Page>

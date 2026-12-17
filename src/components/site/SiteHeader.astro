@@ -6,7 +6,7 @@ import AboutMenu from './AboutMenu.astro';
 import LanguageToggle from './LanguageToggle.astro';
 import '../../styles/header.css';
 
-const { lang } = Astro.props as { lang: Lang };
+const { lang, path } = Astro.props as { lang: Lang; path: string };
 const t = messages[lang].nav;
 const home = pagePath(lang);
 ---
@@ -19,11 +19,11 @@ const home = pagePath(lang);
     </a>
     <nav class="yn-nav" aria-label={t.main}>
       <AboutMenu lang={lang} />
-      <a href={home} aria-current="page" data-astro-reload>{t.mapping}</a>
+      <a href={home} aria-current={path === '' ? 'page' : undefined} data-astro-reload>{t.mapping}</a>
       {/* Not built yet: give them an href and drop aria-disabled once the pages exist. */}
       <a role="link" aria-disabled="true">{t.program}</a>
       <a role="link" aria-disabled="true">{t.getInvolved}</a>
     </nav>
-    <LanguageToggle lang={lang} />
+    <LanguageToggle lang={lang} path={path} />
   </header>
 </div>

@@ -1,0 +1,13 @@
+---
+import DataEditor from '../data/DataPage.tsx';
+import Page from './Page.astro';
+import { dataMessages } from '../../i18n/dataMessages.ts';
+import type { Lang } from '../../i18n/messages.ts';
+
+const { lang } = Astro.props as { lang: Lang };
+---
+
+<Page lang={lang} path="data/" title={dataMessages[lang].title} isHidden>
+  {/* client:only, so that none of the data is written into the HTML of the locked page. */}
+  <DataEditor client:only="react" transition:persist="data" lang={lang} />
+</Page>

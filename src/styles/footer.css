@@ -40,6 +40,8 @@
 .yn-oss-pop thead th:nth-child(3) { width: 26%; }
 .yn-oss-pop tbody tr:last-child :is(th, td) { border-bottom: 0; }
 
+.yn-oss-data { margin: 12px 0 0; font-weight: 700; }
+
 /* Narrow: three columns don't fit, so each row becomes "project · license" over "used for". */
 @media (max-width: 560px) {
   .yn-oss-pop { padding: 16px; }
